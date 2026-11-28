@@ -1,28 +1,29 @@
 {
-  "title": "Database Sharding vs Partitioning ⚡ SQL vs NoSQL",
-  "ig_caption": "Database Sharding explained: partitioning vs sharding at billion-record scale—how SQL vs NoSQL keeps systems fast?\nVIZ 09: same data, two ways to store it (and why joins/migrations feel different).\n\n• SQL: strict relational tables → schema + joins, but careful migration planning\n• NoSQL: flexible nested docs → fewer joins, fast reads, evolving structures\n• Scaling: horizontal vs vertical scaling\n• Under the hood: replication + routing + workload-aware partitioning\n• Interview lens: “how do you avoid hotspots and keep queries predictable?”\n\nPractical takeaway: For system design interviews, describe the data model first (entities + access patterns), then choose SQL/NoSQL plus sharding/partition strategy.\n\nDo you prefer SQL consistency with joins, or NoSQL flexibility with nested reads—what would you pick for a billion-record system?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "SQL vs NoSQL is often framed as “schema vs flexibility,” but at scale the real differentiator is how your storage model interacts with partitioning/sharding, query patterns, and operational risk.\n\nIn high-scale systems you’ll typically combine:\n- Horizontal scaling (more nodes) rather than only vertical (bigger machines)\n- Partitioning vs sharding:\n  • Partitioning: split data to improve manageability/throughput while keeping a logical model\n  • Sharding: split ownership/routing across shards to scale write volume and avoid bottlenecks\n- Replication + routing:\n  • replicas for read throughput and failover\n  • query routing/shard key selection to prevent hotspots\n\nTrade-offs to remember:\n1) SQL (relational)\n- Pros: clear constraints, strong consistency options, efficient joins when the model fits\n- Cons: schema changes and migrations can be costly; cross-shard joins can get expensive fast\n\n2) NoSQL (document/key-value/column families)\n- Pros: flexible/nested data, often fewer joins for read-heavy workloads\n- Cons: denormalization increases write complexity; enforcing invariants may move to the app layer\n\nArchitecture patterns that work in production:\n- Start from access patterns (reads/writes, hot keys, query shapes), then pick SQL/NoSQL\n- If you need joins across partitions, consider: data modeling changes, precomputed views, or event-driven denormalization\n- Design migrations as a first-class system: dual-write/expand-contract strategies (where applicable)\n\nIf you want the practical system design playbook and interactive guides, check:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\n\nQuestion for engineers: in your experience, what was the bigger failure mode at scale—bad sharding keys, costly migrations, or unexpected access patterns?",
-  "threads_caption": "Database Sharding vs Partitioning decides whether SQL/NoSQL stays fast at billions.\nSQL leans toward joins + migrations; NoSQL leans toward nested reads + denormalization.\nWhat would you choose for your next system? https://kreggscode.com",
-  "yt_title": "Database Sharding vs Partitioning ⚡ SQL vs NoSQL #Shorts",
-  "yt_description": "Database Sharding vs Partitioning ⚡ SQL vs NoSQL — how databases scale to billions without crashing.\n\nIn this Short (VIZ 09), we break down “same data, two ways to store it” and what changes at scale:\n- SQL: strict relational model → joins + schema/migration planning\n- NoSQL: flexible nested model → fewer joins, fast reads, evolving structures\n- Sharding vs partitioning: routing + hotspot avoidance\n- Horizontal vs vertical scaling\n- Interview-ready framing: access patterns → data model → scaling strategy\n\nLinks:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts #SQL #NoSQL #Sharding #Partitioning",
+  "title": "System Design & Software Architecture Explained ⚡",
+  "ig_caption": "System Design & Software Architecture Explained: db index ⚡ How your query becomes instant\n1,000,000 rows… 0.006 ms — no magic, just sorted shortcuts\n\n• DB READS drop to ~0 via index lookups (instead of scanning tables)\n• B-tree indexes keep keys ordered → fast “find the range”\n• Root/branch/leaf pages narrow candidates logarithmically\n• Index covers filters + sort so fewer data pages are fetched\n• The “query time 0 ms” story is about work avoided, not luck\n\nPractical takeaway: In interviews, always ask—“What’s the index for WHERE/JOIN/ORDER BY?” Then confirm with an EXPLAIN plan.\n\nIf your query is slow: do you add an index or fix the query pattern first?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kregggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "System Design & Software Architecture Explained: db index ⚡ Why your query feels instant.\n\nWhen people say “indexes make queries fast,” it’s easy to miss the production trade-offs that matter in real systems.\n\nWhat an index actually changes\n- Without an index: the database often performs a scan (read many pages/rows) to find matches.\n- With an index: the engine performs targeted lookups using an ordered structure (commonly a B-tree), drastically reducing I/O.\n\nHow the B-tree story maps to latency\n- The “1M rows → ~0.006 ms” vibe comes from shrinking the search space.\n- Root/branch/leaf traversal narrows the candidate set logarithmically, so the engine touches far fewer pages.\n- “DB reads 0” is the ideal: fewer disk/page reads and less CPU time spent filtering.\n\nArchitecture patterns & lessons\n- Composite indexes should match the query shape (WHERE + ORDER BY, or JOIN keys + filters).\n- Covering indexes (when supported) can avoid extra table lookups by storing needed columns at the index level.\n- Indexes accelerate reads but add write overhead (more structures to maintain) and increase storage.\n\nInterview/production checklist\n- Use EXPLAIN / EXPLAIN ANALYZE to confirm the access path (Index Scan vs Seq Scan).\n- Validate selectivity: low-cardinality columns may not benefit as much unless paired in a composite index.\n- Watch out for mismatched sort direction, functions on columns, or implicit type casts that prevent index usage.\n\nFor deeper system design + build patterns, explore:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\n\nQuestion: Would you rather optimize query logic or design an index—what’s your go-to first move in production?",
+  "threads_caption": "db index = sorted shortcuts ⚡ 1M rows, instant lookup. Faster reads, fewer page touches—trade-off is extra write cost. What’s the #1 index mistake you’ve seen? https://kreggscode.com",
+  "yt_title": "db Index = Instant Queries (System Design) #Shorts",
+  "yt_description": "db index story: 1,000,000 rows → ~0.006 ms ⚡ No magic—just ordered shortcuts (B-tree traversal) that slash DB reads.\n\nWhat you’ll learn:\n- Why indexes avoid table scans\n- How B-trees narrow search (root → branch → leaf)\n- When indexes help WHERE/JOIN/ORDER BY\n- The trade-off: faster reads vs slower writes + extra storage\n\nLinks:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts",
   "yt_tags": [
-    "database sharding explained",
-    "partitioning vs sharding",
-    "sql vs nosql architecture",
-    "horizontal vs vertical scaling",
-    "system design database interview",
-    "high scale systems",
-    "data partitioning",
-    "database scaling",
-    "no sql nested documents",
-    "sql joins migration",
-    "shard key selection"
+    "db index",
+    "database indexing",
+    "system design",
+    "software architecture",
+    "backend engineering",
+    "scalable backend architecture",
+    "coding interview questions",
+    "system design interview",
+    "performance tuning",
+    "b tree index",
+    "query optimization",
+    "high performance systems"
   ],
   "hashtags": [
     "#kreggscode",
-    "#sqlvsnosql",
-    "#databasesharding",
-    "#partitioning",
-    "#systemdesign"
+    "#systemdesign",
+    "#dbindex",
+    "#performanceengineering",
+    "#softwarearchitecture"
   ]
 }
