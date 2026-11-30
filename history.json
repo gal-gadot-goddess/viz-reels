@@ -1106,5 +1106,32 @@
         "reason": "No credentials configured"
       }
     }
+  },
+  {
+    "file": "10-cdn-caching.html",
+    "title": "Redis Caching Patterns: Scaling Backend Architecture ⚡",
+    "video": "10-cdn-caching.mp4",
+    "music": null,
+    "timestamp": "2026-11-30T22:19:16Z",
+    "publish": {
+      "instagram": {
+        "status": "failed",
+        "platform": "instagram",
+        "error": "Container creation failed with URL: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AQiQuAPhpqqinW2CKd0HfHV\"}}"
+      },
+      "facebook": {
+        "status": "failed",
+        "page": "kreggscode",
+        "error": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+      },
+      "threads": {
+        "status": "skipped",
+        "reason": "Failed to create container with all API versions"
+      },
+      "youtube": {
+        "status": "skipped",
+        "reason": "No credentials configured"
+      }
+    }
   }
 ]

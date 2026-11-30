@@ -1,27 +1,28 @@
 {
-  "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
-  "ig_caption": "How Autonomous AI Agents work with vector embeddings similarity search? Under the hood ⚡\nDocker vs VM: same server—how many apps fit?\n\n• VMs: a full OS per app (heavy + slower to scale)\n• Containers: share the host kernel (lighter + faster)\n• Same host example: HOST FULL ✗ with VMs, but 96 containers fit ✓\n• Underneath: isolation via namespaces/cgroups + image immutability\n• Production pattern: run AI services in containers; orchestrate for reliability\n\nPractical takeaway: In interviews, explain trade-offs as CPU/RAM overhead vs isolation guarantees—and how scaling changes failure modes.\n\nDebate this: For autonomous agent pipelines, is stronger isolation (VMs) worth the added cost, or do containers win by enabling higher density + faster iteration?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "When you’re designing systems for autonomous AI agents and vector embedding similarity search, infrastructure choices directly affect throughput, reliability, and iteration speed—so let’s compare Docker containers vs VMs in a production-minded way.\n\nDocker vs VM (same server, different isolation model)\n- VMs: Each VM includes a whole guest OS. This gives strong isolation boundaries, but costs more memory/boot time per workload.\n- Containers (Docker): Multiple containers share the host kernel. Isolation is achieved via Linux primitives (namespaces, cgroups), making density and startup time much better.\n\nCapacity intuition (the “how many apps fit?” mental model)\n- With VMs, the overhead of full OS instances quickly saturates the host—fewer deployments per machine.\n- With containers, overhead per app is lower, so you can run many more services on the same host (e.g., “HOST FULL” with 0 VMs vs “96 containers ✓”).\n\nHow this impacts autonomous agent + embeddings architecture\n- Agent systems are typically multi-service: API gateway, tool runners, retrieval service, orchestration/queue, and model inference.\n- Vector embeddings similarity search often needs predictable performance and rapid scaling for indexing/retrieval workloads.\n- Containers make it easier to scale horizontally and roll out versioned components (e.g., embedder v2 vs v1, retriever changes) with shorter deploy cycles.\n\nTrade-offs you should explicitly call out\n- Security boundaries: VMs often provide a stronger blast-radius story; containers rely on correct configuration and hardened host practices.\n- Operational complexity: Containers push you toward orchestration (Kubernetes/Nomad) and standardized runtime hygiene.\n- Performance consistency: Containers reduce overhead but require careful resource limits and noisy-neighbor mitigation.\n\nProduction lesson\n- A common pattern is hybrid: use containers for most AI microservices, but keep VMs for high-sensitivity environments or legacy constraints.\n- Regardless of choice, instrument everything (latency, queue depth, embedding/index rebuild times) and treat “reliability under load” as a first-class requirement.\n\nMore guides: https://kreggscode.com\nApps/tools: https://kreggscode.com/apps/",
-  "threads_caption": "Autonomous agents + vector embeddings need fast, repeatable infra. Docker containers often beat VMs for density + deploy speed—VMs win on heavier isolation. What’s your pick for production? https://kreggscode.com",
-  "yt_title": "How Autonomous AI Agents Work (Docker vs VM) #Shorts",
-  "yt_description": "How Autonomous AI Agents work with vector embeddings similarity search—under the hood (Docker vs VM) ⚡\n\nIn this Short, you’ll see how the same server can run far more workloads with containers than with full VMs:\n- VMs: a whole OS per app (heavier overhead)\n- Containers: share the host kernel (higher density)\n- Example concept: HOST FULL with VMs, but many containers fit ✓\n- Isolation: namespaces/cgroups vs hypervisor-based separation\n\nOfficial links:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts\n#docker #vm #autonomousagents #vectorembeddings #llmsystemdesign",
+  "title": "Redis Caching Patterns: Scaling Backend Architecture ⚡",
+  "ig_caption": "Redis caching patterns: scaling backend architecture—how top stacks handle 100M requests ⚡\nCDN & caching explained like system design.\n\n• Why the internet feels “close”: edges + latency-aware delivery\n• What a CDN actually does: cache objects near users (edge hits)\n• From origin vs edge: when the CDN cache is warm, origin pressure drops\n• Cache-control basics: TTL, revalidation, and staleness windows\n• Scaling the backend: use cache-aside (lazy load) + in-memory hot sets (Redis)\n• Invalidation strategy: TTL-first, event-driven busting, and “versioned keys”\n• Production pitfall: stampedes—add request coalescing / locks / jitter\n\nPractical takeaway: In interviews, describe the full lifecycle—write path, cache-aside read path, TTL/revalidation, and failure modes.\n\nDebate: Should CDNs “serve stale” during origin outages, or would you rather fail fast?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "CDN & caching is one of those system design topics that looks simple—until you model the traffic.\n\nHere’s the trade-off lens I use:\n\n1) CDN: move the bottleneck from origin to edge\n- Goal: reduce database/compute dependency for every request.\n- When cache is warm you get edge hits; when it’s cold you pay origin latency.\n- Cache-control is your policy layer: TTL, revalidation, and “stale while revalidate” determine freshness vs availability.\n\n2) Backend caching: Redis patterns for scaling backend architecture\nIf your CDN caches metadata or derived responses, your origin still needs to survive load spikes.\n- Cache-aside pattern: read-through via app → on miss fetch from DB/origin → populate Redis → serve.\n- Hot keys strategy: keep the most queried data in-memory/fast paths.\n- Key design: versioned keys to avoid complex invalidation cascades.\n\n3) The failure modes people forget\n- Cache stampede: many requests hit a cold key simultaneously.\n  Fix: request coalescing, locks, or randomized early refresh (jitter).\n- Thundering herd on revalidation: “everything expires together.”\n  Fix: stagger TTLs / use randomized expiration.\n- Invalidation correctness: event-driven busting can be eventually consistent.\n  Fix: design for graceful staleness and add idempotent updates.\n\n4) How this becomes an interview-winning explanation\nWalk through:\n- Read path (cache-aside)\n- Write path (invalidation vs write-through)\n- TTL & revalidation policy\n- Stampede protection\n- What happens when Redis/CDN/origin degrades\n\nWant the diagrams and patterns in a format you can reuse for interviews?\n🔗 https://kreggscode.com\nMore apps + architectures: https://kreggscode.com/apps/",
+  "threads_caption": "If you’re waiting on a server 340ms away, you’re designing the wrong bottleneck. CDN edge + Redis cache-aside = fewer origin trips, lower p95. Should you serve stale during outages? https://kreggscode.com",
+  "yt_title": "Redis Caching Patterns: Scaling Backend Architecture #Shorts",
+  "yt_description": "Redis caching patterns: scaling backend architecture—how CDNs + Redis handle massive traffic with fewer origin calls ⚡ #Shorts\n\nIn this Short, we break down CDN & caching with a system design lens:\n• Why the internet feels “close”: edges reduce latency\n• Edge hits vs origin fetches: what changes when caches are warm\n• Cache-control basics: TTL, revalidation, and freshness vs availability\n• Redis cache-aside pattern: lazy load + populate on miss\n• Production gotchas: cache stampedes + thundering herd (solutions)\n\nOfficial links:\n• https://kreggscode.com\n• https://kreggscode.com/apps/\n• https://www.instagram.com/kreggscode/\n\n#Shorts\n#CDN\n#Caching\n#Redis\n#SystemDesign",
   "yt_tags": [
-    "autonomous ai agents architecture",
-    "vector embeddings similarity search",
-    "llm system design",
-    "docker vs vm",
-    "containers vs virtual machines",
-    "kubernetes for ai",
-    "retrieval augmented generation",
-    "how artificial intelligence works",
-    "embedding search",
-    "microservices for ai"
+    "redis caching strategies",
+    "cache aside pattern",
+    "cdn caching",
+    "backend scaling",
+    "system design interview questions",
+    "database latency",
+    "p95 performance",
+    "inmemory cache",
+    "cache invalidation",
+    "thundering herd",
+    "cache stampede"
   ],
   "hashtags": [
     "#kreggscode",
-    "#autonomousaiagents",
-    "#vectorembeddings",
-    "#docker",
-    "#vm"
+    "#redis",
+    "#caching",
+    "#cdn",
+    "#systemdesign"
   ]
 }
