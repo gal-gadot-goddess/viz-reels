@@ -1,28 +1,28 @@
 {
-  "title": "Redis Caching Patterns: Scaling Backend Architecture ⚡",
-  "ig_caption": "Redis caching patterns: scaling backend architecture—how top stacks handle 100M requests ⚡\nCDN & caching explained like system design.\n\n• Why the internet feels “close”: edges + latency-aware delivery\n• What a CDN actually does: cache objects near users (edge hits)\n• From origin vs edge: when the CDN cache is warm, origin pressure drops\n• Cache-control basics: TTL, revalidation, and staleness windows\n• Scaling the backend: use cache-aside (lazy load) + in-memory hot sets (Redis)\n• Invalidation strategy: TTL-first, event-driven busting, and “versioned keys”\n• Production pitfall: stampedes—add request coalescing / locks / jitter\n\nPractical takeaway: In interviews, describe the full lifecycle—write path, cache-aside read path, TTL/revalidation, and failure modes.\n\nDebate: Should CDNs “serve stale” during origin outages, or would you rather fail fast?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "CDN & caching is one of those system design topics that looks simple—until you model the traffic.\n\nHere’s the trade-off lens I use:\n\n1) CDN: move the bottleneck from origin to edge\n- Goal: reduce database/compute dependency for every request.\n- When cache is warm you get edge hits; when it’s cold you pay origin latency.\n- Cache-control is your policy layer: TTL, revalidation, and “stale while revalidate” determine freshness vs availability.\n\n2) Backend caching: Redis patterns for scaling backend architecture\nIf your CDN caches metadata or derived responses, your origin still needs to survive load spikes.\n- Cache-aside pattern: read-through via app → on miss fetch from DB/origin → populate Redis → serve.\n- Hot keys strategy: keep the most queried data in-memory/fast paths.\n- Key design: versioned keys to avoid complex invalidation cascades.\n\n3) The failure modes people forget\n- Cache stampede: many requests hit a cold key simultaneously.\n  Fix: request coalescing, locks, or randomized early refresh (jitter).\n- Thundering herd on revalidation: “everything expires together.”\n  Fix: stagger TTLs / use randomized expiration.\n- Invalidation correctness: event-driven busting can be eventually consistent.\n  Fix: design for graceful staleness and add idempotent updates.\n\n4) How this becomes an interview-winning explanation\nWalk through:\n- Read path (cache-aside)\n- Write path (invalidation vs write-through)\n- TTL & revalidation policy\n- Stampede protection\n- What happens when Redis/CDN/origin degrades\n\nWant the diagrams and patterns in a format you can reuse for interviews?\n🔗 https://kreggscode.com\nMore apps + architectures: https://kreggscode.com/apps/",
-  "threads_caption": "If you’re waiting on a server 340ms away, you’re designing the wrong bottleneck. CDN edge + Redis cache-aside = fewer origin trips, lower p95. Should you serve stale during outages? https://kreggscode.com",
-  "yt_title": "Redis Caching Patterns: Scaling Backend Architecture #Shorts",
-  "yt_description": "Redis caching patterns: scaling backend architecture—how CDNs + Redis handle massive traffic with fewer origin calls ⚡ #Shorts\n\nIn this Short, we break down CDN & caching with a system design lens:\n• Why the internet feels “close”: edges reduce latency\n• Edge hits vs origin fetches: what changes when caches are warm\n• Cache-control basics: TTL, revalidation, and freshness vs availability\n• Redis cache-aside pattern: lazy load + populate on miss\n• Production gotchas: cache stampedes + thundering herd (solutions)\n\nOfficial links:\n• https://kreggscode.com\n• https://kreggscode.com/apps/\n• https://www.instagram.com/kreggscode/\n\n#Shorts\n#CDN\n#Caching\n#Redis\n#SystemDesign",
+  "title": "System Design & Software Architecture Explained ⚡",
+  "ig_caption": "System Design & Software Architecture Explained ⚡ How sorting works under the hood (seen & heard).\n96 shuffled numbers → Bubble vs Quicksort: two algorithms, two outcomes.\n\n🔗 Deep-dive engineering guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | AI & Systems Studio",
+  "fb_caption": "System Design & Software Architecture Explained ⚡ “Sorting, seen & heard” is a fun way to visualize how algorithm choice changes latency, work, and perceived responsiveness.\n\nWhat happens under the hood (VIZ 12):\n- Input state: 96 numbers arrive “shuffled” (think: unsorted event stream / raw data payloads).\n- Bubble sort: repeatedly scans and swaps adjacent elements.\n  - Trade-off: easy to reason about, but produces lots of redundant comparisons/swaps.\n  - Production effect: higher CPU time and tail latency; systems feel “still shuffling.”\n- Quicksort: partitions around a pivot, recursively sorts sub-ranges.\n  - Trade-off: typically much faster in practice; performance depends on pivot strategy and partition behavior.\n  - Production effect: completes “in a blink” when partitioning is well-behaved.\n\nArchitecture patterns worth mapping to this analogy:\n- Choice of algorithm = choice of workload shape (CPU cycles, memory access patterns, and branching).\n- Observability (“seen & heard”): log key phases (partition counts, comparison/swap counters) so you can correlate behavior with real latency.\n- Safe zones: define guardrails for worst-case behavior (pivot randomness, recursion depth limits, or switching to insertion sort for small partitions).\n\nPractical takeaway (interview + engineering):\nWhen asked about performance, don’t only quote Big-O—explain *where time goes* (comparisons, swaps, memory traffic) and how you’d mitigate worst-case behavior.\n\nDebate question:\nIn a real system, would you rather optimize for average-case speed (quicksort style) or predictable worst-case latency (more conservative strategy)? Why?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "threads_caption": "System Design & Software Architecture Explained ⚡ 96 shuffled numbers: bubble sort keeps shuffling; quicksort finishes fast. Seen vs heard = observability. Optimize avg-case or worst-case latency? 🔗 https://kreggscode.com",
+  "yt_title": "System Design & Software Architecture Explained #Shorts ⚡",
+  "yt_description": "System Design & Software Architecture Explained ⚡ Sorting, seen & heard: 96 shuffled numbers, Bubble sort vs Quicksort.\n\nUnder the hood (what you’ll notice):\n- Bubble sort keeps revisiting the same neighborhood work (more comparisons/swaps).\n- Quicksort partitions and finishes dramatically faster when pivoting is healthy.\n- “Seen & heard” = add observability for phases so you can explain latency, not guess.\n\nPractical takeaway: For interviews and production, map performance to the actual operations (comparisons/swaps/partitioning) and add guardrails for worst-case behavior.\n\nLinks:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts #Systems #SoftwareEngineering #Algorithms #SystemDesign",
   "yt_tags": [
-    "redis caching strategies",
-    "cache aside pattern",
-    "cdn caching",
-    "backend scaling",
-    "system design interview questions",
-    "database latency",
-    "p95 performance",
-    "inmemory cache",
-    "cache invalidation",
-    "thundering herd",
-    "cache stampede"
+    "system design",
+    "software architecture",
+    "algorithms",
+    "bubble sort",
+    "quicksort",
+    "data structures",
+    "coding interview questions",
+    "system design interview",
+    "scalable backend architecture",
+    "observability",
+    "performance engineering"
   ],
   "hashtags": [
     "#kreggscode",
-    "#redis",
-    "#caching",
-    "#cdn",
-    "#systemdesign"
+    "#systemdesign",
+    "#softwarearchitecture",
+    "#algorithms",
+    "#shorts"
   ]
 }
