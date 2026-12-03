@@ -1,28 +1,28 @@
 {
-  "title": "System Design & Software Architecture Explained ⚡",
-  "ig_caption": "System Design & Software Architecture Explained ⚡ How sorting works under the hood (seen & heard).\n96 shuffled numbers → Bubble vs Quicksort: two algorithms, two outcomes.\n\n🔗 Deep-dive engineering guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | AI & Systems Studio",
-  "fb_caption": "System Design & Software Architecture Explained ⚡ “Sorting, seen & heard” is a fun way to visualize how algorithm choice changes latency, work, and perceived responsiveness.\n\nWhat happens under the hood (VIZ 12):\n- Input state: 96 numbers arrive “shuffled” (think: unsorted event stream / raw data payloads).\n- Bubble sort: repeatedly scans and swaps adjacent elements.\n  - Trade-off: easy to reason about, but produces lots of redundant comparisons/swaps.\n  - Production effect: higher CPU time and tail latency; systems feel “still shuffling.”\n- Quicksort: partitions around a pivot, recursively sorts sub-ranges.\n  - Trade-off: typically much faster in practice; performance depends on pivot strategy and partition behavior.\n  - Production effect: completes “in a blink” when partitioning is well-behaved.\n\nArchitecture patterns worth mapping to this analogy:\n- Choice of algorithm = choice of workload shape (CPU cycles, memory access patterns, and branching).\n- Observability (“seen & heard”): log key phases (partition counts, comparison/swap counters) so you can correlate behavior with real latency.\n- Safe zones: define guardrails for worst-case behavior (pivot randomness, recursion depth limits, or switching to insertion sort for small partitions).\n\nPractical takeaway (interview + engineering):\nWhen asked about performance, don’t only quote Big-O—explain *where time goes* (comparisons, swaps, memory traffic) and how you’d mitigate worst-case behavior.\n\nDebate question:\nIn a real system, would you rather optimize for average-case speed (quicksort style) or predictable worst-case latency (more conservative strategy)? Why?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "threads_caption": "System Design & Software Architecture Explained ⚡ 96 shuffled numbers: bubble sort keeps shuffling; quicksort finishes fast. Seen vs heard = observability. Optimize avg-case or worst-case latency? 🔗 https://kreggscode.com",
-  "yt_title": "System Design & Software Architecture Explained #Shorts ⚡",
-  "yt_description": "System Design & Software Architecture Explained ⚡ Sorting, seen & heard: 96 shuffled numbers, Bubble sort vs Quicksort.\n\nUnder the hood (what you’ll notice):\n- Bubble sort keeps revisiting the same neighborhood work (more comparisons/swaps).\n- Quicksort partitions and finishes dramatically faster when pivoting is healthy.\n- “Seen & heard” = add observability for phases so you can explain latency, not guess.\n\nPractical takeaway: For interviews and production, map performance to the actual operations (comparisons/swaps/partitioning) and add guardrails for worst-case behavior.\n\nLinks:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts #Systems #SoftwareEngineering #Algorithms #SystemDesign",
+  "title": "How Computer Networks & Routing Work Under the Hood ⚡",
+  "ig_caption": "How Computer Networks & Routing Work Under the Hood—what changes when you change IP or query DNS? ⚡\nHTTPS handshake explained in 60 seconds 👇\n\n• You type a URL → DNS lookup finds the right server (not “the web,” just an IP)\n• Your browser opens a TCP connection → SYN/SYN-ACK/ACK\n• Then TLS (HTTPS) starts the handshake to agree on encryption\n• CERTIFICATE proves “who you’re talking to” (and is verified by a CA)\n• The key exchange uses public/private math to avoid sharing secrets on the wire\n• After that: encrypted trips (data) + integrity checks (tampering gets caught)\n• Why the padlock matters: it’s a verified trust signal, not decoration\n\nPractical takeaway: In interviews, describe the sequence as DNS → TCP → TLS handshake → encrypted HTTP.\nIn production, always validate certificates and handle clock skew/chain errors.\n\nDebate: Should HTTPS be considered “privacy” by default—or “authentication + integrity” first? Drop your take 👇\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "How Computer Networks & Routing Work Under the Hood (and why HTTPS feels like trust)\n\nMost people think HTTPS is “encryption.” In practice, it’s a pipeline of *protocol steps* with different guarantees:\n\n1) Routing & discovery (DNS + IP)\n- When you hit a domain, the resolver performs a DNS lookup to map the name to an IP.\n- Then routing determines the path to reach that IP (BGP/IGP + forwarding tables).\n- Changing your IP changes *reachability*, not the meaning of the TLS handshake—TLS binds trust to certificates, not your personal identity.\n\n2) Transport setup (TCP before TLS)\n- TLS typically runs over TCP so you get reliable, ordered bytes for the handshake and application data.\n- Socket-level view: connect() → handshake bytes → encrypted application payload.\n\n3) The HTTPS/TLS handshake (trust + keys)\n- ClientHello / ServerHello: negotiate protocol/ciphers.\n- Certificate: lets the client authenticate the server’s identity via a CA-signed chain.\n- “Wiretap” reality: an eavesdropper may capture packets, but cannot derive session keys if the key exchange is done correctly.\n- Integrity: MAC/AEAD checks detect tampering.\n\nTrade-offs & production lessons\n- Certificate verification is non-negotiable: don’t just “accept” certs; validate chain, hostname, and expiry.\n- Time matters: TLS fails with clock drift or incorrect system time.\n- Performance: session resumption (tickets/IDs) reduces full handshakes—great for latency-sensitive services.\n- Misconception to kill: the padlock doesn’t mean “no one can read anything ever”; it means the connection is authenticated (to the extent of the PKI) and traffic is encrypted/integrity-protected.\n\nWant more architecture breakdowns (DNS/TCP/TLS patterns, diagrams, and real build guidance)?\n🔗 https://kreggscode.com\n📱 https://kreggscode.com/apps/",
+  "threads_caption": "HTTPS handshake = DNS → TCP → TLS (cert trust + key agreement) 🔑\nThe padlock isn’t decoration—it’s validated identity + encrypted integrity.\nWhat’s harder for you: certificate validation or handshake debugging? \nhttps://kreggscode.com",
+  "yt_title": "What Happens in HTTPS Handshake? #Shorts ⚡",
+  "yt_description": "How Computer Networks & Routing Work Under the Hood—what actually happens when you change your IP or query DNS, then hit HTTPS? ⚡\n\nIn this Short we break down the sequence:\n- DNS lookup finds the server IP\n- TCP connection is established (reliable bytes)\n- TLS handshake negotiates ciphers and session keys\n- Server certificate proves identity via CA trust\n- After the handshake: encrypted + integrity-protected data\n\nLearn more / interactive guides:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts",
   "yt_tags": [
-    "system design",
-    "software architecture",
-    "algorithms",
-    "bubble sort",
-    "quicksort",
-    "data structures",
-    "coding interview questions",
-    "system design interview",
-    "scalable backend architecture",
-    "observability",
-    "performance engineering"
+    "https handshake",
+    "tls handshake",
+    "computer networking fundamentals",
+    "how internet routing works",
+    "dns lookup process visualised",
+    "tcp vs udp sockets",
+    "certificate explained",
+    "web security",
+    "cybersecurity basics",
+    "networking interview questions",
+    "network protocols"
   ],
   "hashtags": [
     "#kreggscode",
-    "#systemdesign",
-    "#softwarearchitecture",
-    "#algorithms",
-    "#shorts"
+    "#https",
+    "#tls",
+    "#networking",
+    "#dns"
   ]
 }
