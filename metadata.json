@@ -1,28 +1,27 @@
 {
-  "title": "How Computer Networks & Routing Work Under the Hood ⚡",
-  "ig_caption": "How Computer Networks & Routing Work Under the Hood—what changes when you change IP or query DNS? ⚡\nHTTPS handshake explained in 60 seconds 👇\n\n• You type a URL → DNS lookup finds the right server (not “the web,” just an IP)\n• Your browser opens a TCP connection → SYN/SYN-ACK/ACK\n• Then TLS (HTTPS) starts the handshake to agree on encryption\n• CERTIFICATE proves “who you’re talking to” (and is verified by a CA)\n• The key exchange uses public/private math to avoid sharing secrets on the wire\n• After that: encrypted trips (data) + integrity checks (tampering gets caught)\n• Why the padlock matters: it’s a verified trust signal, not decoration\n\nPractical takeaway: In interviews, describe the sequence as DNS → TCP → TLS handshake → encrypted HTTP.\nIn production, always validate certificates and handle clock skew/chain errors.\n\nDebate: Should HTTPS be considered “privacy” by default—or “authentication + integrity” first? Drop your take 👇\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "How Computer Networks & Routing Work Under the Hood (and why HTTPS feels like trust)\n\nMost people think HTTPS is “encryption.” In practice, it’s a pipeline of *protocol steps* with different guarantees:\n\n1) Routing & discovery (DNS + IP)\n- When you hit a domain, the resolver performs a DNS lookup to map the name to an IP.\n- Then routing determines the path to reach that IP (BGP/IGP + forwarding tables).\n- Changing your IP changes *reachability*, not the meaning of the TLS handshake—TLS binds trust to certificates, not your personal identity.\n\n2) Transport setup (TCP before TLS)\n- TLS typically runs over TCP so you get reliable, ordered bytes for the handshake and application data.\n- Socket-level view: connect() → handshake bytes → encrypted application payload.\n\n3) The HTTPS/TLS handshake (trust + keys)\n- ClientHello / ServerHello: negotiate protocol/ciphers.\n- Certificate: lets the client authenticate the server’s identity via a CA-signed chain.\n- “Wiretap” reality: an eavesdropper may capture packets, but cannot derive session keys if the key exchange is done correctly.\n- Integrity: MAC/AEAD checks detect tampering.\n\nTrade-offs & production lessons\n- Certificate verification is non-negotiable: don’t just “accept” certs; validate chain, hostname, and expiry.\n- Time matters: TLS fails with clock drift or incorrect system time.\n- Performance: session resumption (tickets/IDs) reduces full handshakes—great for latency-sensitive services.\n- Misconception to kill: the padlock doesn’t mean “no one can read anything ever”; it means the connection is authenticated (to the extent of the PKI) and traffic is encrypted/integrity-protected.\n\nWant more architecture breakdowns (DNS/TCP/TLS patterns, diagrams, and real build guidance)?\n🔗 https://kreggscode.com\n📱 https://kreggscode.com/apps/",
-  "threads_caption": "HTTPS handshake = DNS → TCP → TLS (cert trust + key agreement) 🔑\nThe padlock isn’t decoration—it’s validated identity + encrypted integrity.\nWhat’s harder for you: certificate validation or handshake debugging? \nhttps://kreggscode.com",
-  "yt_title": "What Happens in HTTPS Handshake? #Shorts ⚡",
-  "yt_description": "How Computer Networks & Routing Work Under the Hood—what actually happens when you change your IP or query DNS, then hit HTTPS? ⚡\n\nIn this Short we break down the sequence:\n- DNS lookup finds the server IP\n- TCP connection is established (reliable bytes)\n- TLS handshake negotiates ciphers and session keys\n- Server certificate proves identity via CA trust\n- After the handshake: encrypted + integrity-protected data\n\nLearn more / interactive guides:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts",
+  "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
+  "ig_caption": "⚡ Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nUnderstanding — Backpropagation is a core milestone in modern system design and software engineering.\n\n• VIZ 16 — Backpropagation\n• @yourhandle · VIZ 16\n• Backprop agation\n• how an AI fixes its own mistakes\n• Guess. Measure the mistake.  Send the blame backward. Adjust.\n• 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nWhich pattern do you rely on in production? Drop your perspective below! 👇\n\n🔗 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/\nFollow @kreggscode | AI & System Architecture Studio",
+  "fb_caption": "Deep Engineering Breakdown: How Autonomous AI Agents & Vector Embeddings Work\n\nWhen scaling modern backend systems, evaluating architectural trade-offs is critical.\n\n- VIZ 16 — Backpropagation\n- @yourhandle · VIZ 16\n- Backprop agation\n- how an AI fixes its own mistakes\n- Guess. Measure the mistake.  Send the blame backward. Adjust.\n- 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nExplore interactive developer tools & apps at https://kreggscode.com and https://kreggscode.com/apps/",
+  "threads_caption": "— Backpropagation visualized in 20s. Discover how high-scale systems operate under the hood.\n\nExplore more at https://kreggscode.com | Follow @kreggscode",
+  "yt_title": "How Autonomous AI Agents & Vector Embeddings Work | #Shorts",
+  "yt_description": "Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nVisualizing — Backpropagation and modern distributed architecture.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Official Platform & Guides: https://kreggscode.com\n📱 iOS & AI Mobile Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\nFollow @kreggscode for daily software engineering, system design, and AI breakdowns.\n\n#Shorts #kreggscode #systemdesign #coding #technology #artificialintelligence #softwareengineering",
   "yt_tags": [
-    "https handshake",
-    "tls handshake",
-    "computer networking fundamentals",
-    "how internet routing works",
-    "dns lookup process visualised",
-    "tcp vs udp sockets",
-    "certificate explained",
-    "web security",
-    "cybersecurity basics",
-    "networking interview questions",
-    "network protocols"
+    "autonomous ai agents",
+    "how ai works",
+    "vector databases",
+    "artificial intelligence",
+    "machine learning engineering",
+    "kreggscode",
+    "kreggscode",
+    "system design",
+    "coding",
+    "software engineering"
   ],
   "hashtags": [
     "#kreggscode",
-    "#https",
-    "#tls",
-    "#networking",
-    "#dns"
+    "#systemdesign",
+    "#backend",
+    "#softwareengineering",
+    "#coding"
   ]
 }

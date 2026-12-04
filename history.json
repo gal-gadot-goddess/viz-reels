@@ -1187,5 +1187,32 @@
         "reason": "No credentials configured"
       }
     }
+  },
+  {
+    "file": "16-backpropagation.html",
+    "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
+    "video": "16-backpropagation.mp4",
+    "music": null,
+    "timestamp": "2026-12-04T18:10:27Z",
+    "publish": {
+      "instagram": {
+        "status": "failed",
+        "platform": "instagram",
+        "error": "tmpfiles upload failed: <html>\r\n<head><title>413 Payload Too Large</title></head>\r\n<body>\r\n<center><h1>413 Payload Too Large</h1></center>\r\n<hr><center>cloudflare</center>\r\n</body>\r\n</html>\r\n"
+      },
+      "facebook": {
+        "status": "failed",
+        "page": "kreggscode",
+        "error": ""
+      },
+      "threads": {
+        "status": "skipped",
+        "reason": "cannot access local variable 'video_url' where it is not associated with a value"
+      },
+      "youtube": {
+        "status": "skipped",
+        "reason": "No credentials configured"
+      }
+    }
   }
 ]
