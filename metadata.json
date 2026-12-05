@@ -1,27 +1,28 @@
 {
-  "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
-  "ig_caption": "⚡ Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nUnderstanding — Backpropagation is a core milestone in modern system design and software engineering.\n\n• VIZ 16 — Backpropagation\n• @yourhandle · VIZ 16\n• Backprop agation\n• how an AI fixes its own mistakes\n• Guess. Measure the mistake.  Send the blame backward. Adjust.\n• 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nWhich pattern do you rely on in production? Drop your perspective below! 👇\n\n🔗 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/\nFollow @kreggscode | AI & System Architecture Studio",
-  "fb_caption": "Deep Engineering Breakdown: How Autonomous AI Agents & Vector Embeddings Work\n\nWhen scaling modern backend systems, evaluating architectural trade-offs is critical.\n\n- VIZ 16 — Backpropagation\n- @yourhandle · VIZ 16\n- Backprop agation\n- how an AI fixes its own mistakes\n- Guess. Measure the mistake.  Send the blame backward. Adjust.\n- 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nExplore interactive developer tools & apps at https://kreggscode.com and https://kreggscode.com/apps/",
-  "threads_caption": "— Backpropagation visualized in 20s. Discover how high-scale systems operate under the hood.\n\nExplore more at https://kreggscode.com | Follow @kreggscode",
-  "yt_title": "How Autonomous AI Agents & Vector Embeddings Work | #Shorts",
-  "yt_description": "Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nVisualizing — Backpropagation and modern distributed architecture.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Official Platform & Guides: https://kreggscode.com\n📱 iOS & AI Mobile Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\nFollow @kreggscode for daily software engineering, system design, and AI breakdowns.\n\n#Shorts #kreggscode #systemdesign #coding #technology #artificialintelligence #softwareengineering",
+  "title": "Redis Caching Patterns: Scaling Backend Architecture ⚡",
+  "ig_caption": "Redis caching patterns: scaling backend architecture ⚡ How do top teams handle 100M requests—without memory leaks?\n\n• Memory leak reel: “requests in” grow pressure on the heap\n• Cache keeps every user → unbounded keys can balloon RAM\n• Garbage collection is not a cure: refs still reachable prevent cleanup\n• Cleanup runs, but the heap hits RAM limit → server gets blocked\n• The heap = your server’s memory; leaks look like “ever-growing” usage\n\nPractical takeaway: Set TTLs, cap cache size, and validate that keys become unreachable (no lingering references).\n\nQuestion for you: If GC is working, why does memory still climb in production?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "Redis caching patterns: scaling backend architecture ⚡\n\nEver asked “if we have garbage collection, why is memory still climbing until the server crashes?” The memory leak reel usually isn’t the GC being broken—it’s the cache (or references) holding onto objects that never become eligible for collection.\n\nWhat’s happening (common production failure mode)\n- Requests in → higher cache churn and more unique keys\n- Cache keeps every user → unbounded key growth (no TTL / no max size / no eviction policy)\n- Objects remain reachable → GC can run, but cleanup can’t free what’s still referenced\n- RAM limit reached → heap grows, latency spikes, threads block, and throughput collapses\n\nTrade-offs & architecture patterns\n- Cache-aside pattern: reduces DB load, but you must bound cardinality (keys) and enforce expiry.\n- TTL strategy: use short TTLs for volatile data; longer TTLs only when you can tolerate staleness.\n- Eviction policy: set maxmemory + eviction (e.g., LRU/LFU) to prevent “cache = memory leak.”\n- Key normalization: avoid embedding high-cardinality fields (userId+requestId) as cache keys.\n- Observability: track cache hit rate, key count, memory usage, GC pauses, and request latency.\n\nInterview-ready framing\nWhen asked about “memory leak” behind an in-memory cache:\n1) Identify whether the heap growth is from unreachable objects (GC) or reachable objects (references/cache).\n2) Explain how TTL/eviction/cap sizing affects object reachability.\n3) Propose mitigations: bounded caches, cache key design, and backpressure.\n\nBuild the architecture patterns end-to-end at https://kreggscode.com and explore implementations for production systems at https://kreggscode.com/apps/",
+  "threads_caption": "Memory “leak” with GC usually means reachable objects: caches with unbounded keys (no TTL/maxmemory) keep growing RAM until the heap hits the limit. What’s your go-to fix—TTL, eviction, or key redesign? https://kreggscode.com",
+  "yt_title": "Redis Caching Patterns: Scaling Backend Architecture #Shorts",
+  "yt_description": "Redis caching patterns: scaling backend architecture ⚡ How top teams handle 100M requests—without memory leaks?\n\nIn this Short, we break down the “memory leak” storyline:\n- Requests in → heap pressure increases\n- Cache keeps every user → unbounded key growth\n- GC runs, but cleanup can’t free reachable objects\n- RAM limit reached → blocked requests, server instability\n- The heap is your server’s memory—watch it like a KPI\n\nEngineering takeaways:\n- Use TTLs and enforce max cache size + eviction\n- Design cache keys to avoid high-cardinality explosions\n- Monitor cache memory, key count, hit rate, and GC behavior\n\nOfficial links:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts\n\n#shorts #redis #caching #architecture #backend #memoryleak #systemdesign",
   "yt_tags": [
-    "autonomous ai agents",
-    "how ai works",
-    "vector databases",
-    "artificial intelligence",
-    "machine learning engineering",
-    "kreggscode",
-    "kreggscode",
-    "system design",
-    "coding",
-    "software engineering"
+    "redis caching strategies",
+    "cache aside pattern",
+    "backend scaling",
+    "system design interview questions",
+    "backend performance",
+    "database latency",
+    "in memory caching",
+    "memory leak",
+    "garbage collection",
+    "heap memory",
+    "distributed systems"
   ],
   "hashtags": [
     "#kreggscode",
     "#systemdesign",
-    "#backend",
     "#softwareengineering",
+    "#artificialintelligence",
     "#coding"
   ]
 }
