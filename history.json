@@ -1241,5 +1241,32 @@
         "reason": "No credentials configured"
       }
     }
+  },
+  {
+    "file": "09-sql-vs-nosql.html",
+    "title": "Database Sharding vs Partitioning Explained ⚡",
+    "video": "09-sql-vs-nosql.mp4",
+    "music": null,
+    "timestamp": "2026-12-06T17:46:50Z",
+    "publish": {
+      "instagram": {
+        "status": "failed",
+        "platform": "instagram",
+        "error": "Container creation failed with URL: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"Av4UgWZUTW6gq2gEjFiylJm\"}}"
+      },
+      "facebook": {
+        "status": "failed",
+        "page": "kreggscode",
+        "error": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+      },
+      "threads": {
+        "status": "skipped",
+        "reason": "Failed to create container with all API versions"
+      },
+      "youtube": {
+        "status": "skipped",
+        "reason": "No credentials configured"
+      }
+    }
   }
 ]

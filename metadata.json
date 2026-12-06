@@ -1,28 +1,27 @@
 {
-  "title": "Redis Caching Patterns: Scaling Backend Architecture ⚡",
-  "ig_caption": "Redis caching patterns: scaling backend architecture ⚡ How do top teams handle 100M requests—without memory leaks?\n\n• Memory leak reel: “requests in” grow pressure on the heap\n• Cache keeps every user → unbounded keys can balloon RAM\n• Garbage collection is not a cure: refs still reachable prevent cleanup\n• Cleanup runs, but the heap hits RAM limit → server gets blocked\n• The heap = your server’s memory; leaks look like “ever-growing” usage\n\nPractical takeaway: Set TTLs, cap cache size, and validate that keys become unreachable (no lingering references).\n\nQuestion for you: If GC is working, why does memory still climb in production?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "Redis caching patterns: scaling backend architecture ⚡\n\nEver asked “if we have garbage collection, why is memory still climbing until the server crashes?” The memory leak reel usually isn’t the GC being broken—it’s the cache (or references) holding onto objects that never become eligible for collection.\n\nWhat’s happening (common production failure mode)\n- Requests in → higher cache churn and more unique keys\n- Cache keeps every user → unbounded key growth (no TTL / no max size / no eviction policy)\n- Objects remain reachable → GC can run, but cleanup can’t free what’s still referenced\n- RAM limit reached → heap grows, latency spikes, threads block, and throughput collapses\n\nTrade-offs & architecture patterns\n- Cache-aside pattern: reduces DB load, but you must bound cardinality (keys) and enforce expiry.\n- TTL strategy: use short TTLs for volatile data; longer TTLs only when you can tolerate staleness.\n- Eviction policy: set maxmemory + eviction (e.g., LRU/LFU) to prevent “cache = memory leak.”\n- Key normalization: avoid embedding high-cardinality fields (userId+requestId) as cache keys.\n- Observability: track cache hit rate, key count, memory usage, GC pauses, and request latency.\n\nInterview-ready framing\nWhen asked about “memory leak” behind an in-memory cache:\n1) Identify whether the heap growth is from unreachable objects (GC) or reachable objects (references/cache).\n2) Explain how TTL/eviction/cap sizing affects object reachability.\n3) Propose mitigations: bounded caches, cache key design, and backpressure.\n\nBuild the architecture patterns end-to-end at https://kreggscode.com and explore implementations for production systems at https://kreggscode.com/apps/",
-  "threads_caption": "Memory “leak” with GC usually means reachable objects: caches with unbounded keys (no TTL/maxmemory) keep growing RAM until the heap hits the limit. What’s your go-to fix—TTL, eviction, or key redesign? https://kreggscode.com",
-  "yt_title": "Redis Caching Patterns: Scaling Backend Architecture #Shorts",
-  "yt_description": "Redis caching patterns: scaling backend architecture ⚡ How top teams handle 100M requests—without memory leaks?\n\nIn this Short, we break down the “memory leak” storyline:\n- Requests in → heap pressure increases\n- Cache keeps every user → unbounded key growth\n- GC runs, but cleanup can’t free reachable objects\n- RAM limit reached → blocked requests, server instability\n- The heap is your server’s memory—watch it like a KPI\n\nEngineering takeaways:\n- Use TTLs and enforce max cache size + eviction\n- Design cache keys to avoid high-cardinality explosions\n- Monitor cache memory, key count, hit rate, and GC behavior\n\nOfficial links:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts\n\n#shorts #redis #caching #architecture #backend #memoryleak #systemdesign",
+  "title": "Database Sharding vs Partitioning Explained ⚡",
+  "ig_caption": "Database Sharding vs Partitioning in High-Scale Systems: how SQL vs NoSQL scale without crashing ⚡\nSame data. two ways to store it—different scaling moves under the hood.\n\n• SQL: strict, relational joins → “READS + 2 JOINS + MIGRATION” pain when schemas evolve\n• NoSQL: flexible, nested docs → “READS + 1 READ” fewer cross-table joins\n• Scaling: vertical first (bigger box), then horizontal (more nodes)\n• Sharding (scale-out): split data by key/range/tenant so load spreads\n• Partitioning (within a system): split for performance/retention without fully changing the data model\n• Interview pattern: “When do we trade joins & migrations for denormalization & single-document reads?”\n\nPractical takeaway: If your workload is join-heavy and transactional, lean SQL; if you need fast reads over nested aggregates, NoSQL can reduce latency—then design your sharding/partitioning keys early.\n\nWhich scaling choice is riskier at your org: schema migrations (SQL) or data model drift (NoSQL)? Drop your take 👇\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "Database Sharding vs Partitioning in High-Scale Systems: SQL vs NoSQL trade-offs, explained like you’d answer in a system design interview.\n\nAt high scale, “SQL vs NoSQL” is really about how your data model, query patterns, and scaling strategy interact.\n\nUnder the hood:\n- SQL (relational, strict schema)\n  - Pros: strong consistency patterns, expressive joins, normalized integrity\n  - Cons: schema changes can require migrations; cross-table reads often become “READS + JOINS,” increasing coupling\n- NoSQL (flexible, nested documents/keys)\n  - Pros: flexible schemas, can model aggregates as nested structures → fewer joins (often “READS + 1 READ”)\n  - Cons: you trade joins for denormalization; application logic and data correctness rules move closer to the write path\n\nScaling patterns to connect it all:\n- Horizontal scaling\n  - Vertical first (bigger instances), then scale-out when hotspots appear.\n- Sharding (scale-out across nodes)\n  - You split data into shards and route queries to the correct shard(s) using a shard key.\n  - Great for distribution, but increases complexity: rebalancing, cross-shard queries, and migration of shard key strategy.\n- Partitioning (intra-cluster organization)\n  - You split data for performance/retention (e.g., time/tenant/range partitions) without necessarily changing your logical data model.\n  - Helps with indexing locality, throughput, and operational controls.\n\nProduction lessons:\n1) Choose shard/partition keys from query patterns, not from convenience.\n2) Measure “join cost” vs “denormalization cost” using real workload traces.\n3) Plan schema evolution: SQL migrations and NoSQL versioning both need an operational story.\n\nWant the diagrams + architecture walkthroughs? https://kreggscode.com\nMobile & AI app patterns: https://kreggscode.com/apps/\n\nSQL or NoSQL is not the question—what’s your dominant access pattern, and how will you route it under sharding?",
+  "threads_caption": "SQL vs NoSQL is just the data-model layer—sharding/partitioning decides if you scale or stall ⚡\nWhat’s your biggest production risk: schema migrations or data-model drift?\nhttps://kreggscode.com",
+  "yt_title": "Database Sharding vs Partitioning (SQL vs NoSQL) #Shorts",
+  "yt_description": "Database Sharding vs Partitioning in High-Scale Systems: how SQL vs NoSQL architecture choices affect scaling.\n\nIn this Short, we compare:\n• SQL: strict relational data → joins + migrations under schema change\n• NoSQL: flexible nested documents → fewer joins, faster single-read access\n• Horizontal vs vertical scaling\n• Sharding vs partitioning: routing load vs slicing for performance/retention\n• What to answer in system design interviews: choose keys from real query patterns\n\nLinks:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts",
   "yt_tags": [
-    "redis caching strategies",
-    "cache aside pattern",
-    "backend scaling",
-    "system design interview questions",
-    "backend performance",
-    "database latency",
-    "in memory caching",
-    "memory leak",
-    "garbage collection",
-    "heap memory",
-    "distributed systems"
+    "sql vs nosql",
+    "database sharding explained",
+    "database partitioning",
+    "horizontal vs vertical scaling",
+    "system design database interview",
+    "high scale systems",
+    "nosql architecture",
+    "sql architecture",
+    "distributed databases",
+    "scalability patterns"
   ],
   "hashtags": [
     "#kreggscode",
+    "#sqlvsnosql",
+    "#databasesharding",
     "#systemdesign",
-    "#softwareengineering",
-    "#artificialintelligence",
-    "#coding"
+    "#nosqlarchitecture"
   ]
 }
