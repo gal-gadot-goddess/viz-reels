@@ -1,28 +1,27 @@
 {
-  "title": "Microservices vs Monolith Architecture in 2026 ⚡",
-  "ig_caption": "Microservices vs Monolith Architecture in 2026 ⚡— why top teams re-architect\nOne bug can mean ALL down vs one service stays up.\n\n• Same 6 features in both\n• Same bug hits the system\n• Monolith: one failure propagates → app down ✗\n• Microservices: failure is isolated → service degrades ✓\n\nUnder the hood: how design + boundaries change blast radius\n• Strong service boundaries\n• Resilient communication (timeouts, retries, circuit breakers)\n• Observability (logs/metrics/traces) to catch the “one bug” fast\n\nPractical takeaway: In interviews (and production), talk in terms of blast radius, SLIs/SLOs, and failure isolation—not just “scaling.”\n\nDo you think microservices are worth it in 2026, or is a well-structured monolith still the smarter default? Drop your take 👇\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "Monolith vs microservices in 2026 comes down to one question: where does failure propagate?\n\nIn this reel, “same 6 features, one bug” shows the practical difference:\n• Monolith: a single defect can trigger cascading failure and take the whole app down.\n• Microservices: the same defect can be isolated to one service, letting the rest stay available.\n\nTrade-offs you should actually evaluate:\n1) Deployment independence vs operational complexity\n   - Microservices can deploy without redeploying everything, but require stronger release practices and automation.\n2) Communication overhead\n   - Teams often debate gRPC vs REST, payload size, and latency; the real win is designing resilient APIs with timeouts, retries, and circuit breakers.\n3) Data consistency\n   - Monoliths are simpler for transactions; microservices usually require careful patterns (sagas, outbox, eventual consistency).\n4) Observability and incident response\n   - Without tracing/log correlation, “one bug” becomes “mystery downtime.” Metrics + traces make failure isolation real.\n\nA production lesson: don’t choose microservices because it sounds modern—choose based on measurable goals (availability, team autonomy, change frequency) and the boundaries you can enforce.\n\nIf you want more architecture breakdowns, visit:\nhttps://kreggscode.com\nAnd for production-oriented app patterns:\nhttps://kreggscode.com/apps/\n\nWhat’s your stance for 2026—monolith-first with modular boundaries, or microservices by default? Let’s discuss.",
-  "threads_caption": "Monolith vs microservices in 2026: same bug, different blast radius. Microservices can isolate failures—if your boundaries, timeouts, and observability are solid. Agree or disagree? https://kreggscode.com",
-  "yt_title": "Microservices vs Monolith Architecture in 2026 #Shorts",
-  "yt_description": "Microservices vs Monolith Architecture in 2026 ⚡ (Shorts)\n\nSame 6 features. One bug.\n• Monolith: one failure can take the whole app down.\n• Microservices: isolate the blast radius so one service degrades while the rest stays up.\n\nKey under-the-hood ideas:\n- Design service boundaries to control failure propagation\n- Use resilient communication (timeouts, retries, circuit breakers)\n- Prefer observability (logs/metrics/traces) to find the “one bug” fast\n- Evaluate gRPC vs REST based on latency + payload needs\n\nLinks:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts #microservices #monolith #architecture #backend",
+  "title": "How AI Reads Text: Tokenization to Agents ⚡",
+  "ig_caption": "How Autonomous AI Agents & Vector Embeddings Work: AI reads text via tokenization → numbers. \nHere’s what’s happening under the hood. 🤖⚡\n\n• Text → tokens (often via BPE / byte-pair encoding)\n• Tokens → integer IDs (the model’s “vocabulary”)\n• IDs → embeddings (vectors capturing meaning)\n• Vectors → similarity search (fast top-k retrieval)\n• Agents → plan/act loops using retrieved context + policies\n\nPractical takeaway: If you’re debugging LLM behavior, inspect token counts + chunk boundaries—most “mystery” failures are actually tokenization/segmentation issues.\n\nWhat’s more critical for performance: better embeddings retrieval or better tokenization/chunking? Drop your take—debate welcomed. 👇\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "Most people ask how “AI reads text,” but in production it’s really about how text becomes a sequence the model can process—and how that sequence flows into embeddings, retrieval, and (sometimes) autonomous agent loops.\n\nUnder the hood:\n- Tokenization: text is segmented into subword tokens (commonly BPE). This reduces the open-vocabulary problem by representing rare words as sequences of known subwords.\n- Token IDs: tokens map to integer IDs (the model’s discrete input space). Any change to tokenization or chunking changes the downstream embeddings and what gets retrieved.\n- Embeddings & similarity search: embeddings convert token-derived representations into vectors for approximate nearest neighbor search. Small differences in chunk size, overlap, and normalization can shift retrieval rankings.\n- LLM system design tie-in: autonomous ai agents architecture typically uses retrieval for context grounding. Agents then plan/act using tool calls, policies, and memory—often conditioned on retrieved text.\n\nTrade-offs you’ll feel in engineering:\n- Token budget vs context quality: longer contexts cost more and can dilute relevance.\n- Chunking strategy: fixed-size vs semantic chunking; overlap improves recall but increases noise.\n- Tokenization quirks: different models/tokenizers produce different token counts for the same text.\n\nProduction lesson: instrument your pipeline—log token counts, chunk boundaries, embedding versions, and retrieval scores. If you can’t reproduce the exact token sequence, debugging becomes guesswork.\n\nLearn the architecture patterns here: https://kreggscode.com\nMobile/app workflows: https://kreggscode.com/apps/",
+  "threads_caption": "Inside modern AI: text → tokens → numbers → embeddings → similarity search. That’s the engine behind autonomous agents. ⚡\nWhich part breaks first in your system—chunking or retrieval?\nhttps://kreggscode.com",
+  "yt_title": "How Autonomous AI Agents & Tokenization Work #Shorts",
+  "yt_description": "How Autonomous AI Agents & Vector Embeddings Work: AI reads text by tokenization (often BPE). In this Short, you’ll see how text becomes tokens, tokens become numbers, and how that flows into embeddings + similarity search—key building blocks for LLM system design and autonomous ai agents architecture.\n\nWhat you’ll learn:\n• What tokenization does (subwords/bytes → tokens)\n• Why tokens become integer IDs\n• How embeddings enable vector similarity search\n• How retrieval supports autonomous agent behavior\n\nOfficial links:\n🔗 https://kreggscode.com\n📱 https://kreggscode.com/apps/\n📷 https://www.instagram.com/kreggscode/\n\n#Shorts #tokenization #embeddings #vectorembeddings #llm #aIarchitecture #autonomousagents #similaritysearch",
   "yt_tags": [
-    "microservices vs monolith",
-    "monolith vs microservices",
-    "microservices architecture",
-    "monolithic architecture",
-    "backend developer roadmap 2026",
-    "grpc vs rest",
-    "scalable software architecture",
-    "software architecture patterns",
-    "distributed systems",
-    "system design",
-    "kreggscode"
+    "how ai works under the hood",
+    "tokenization",
+    "byte pair encoding",
+    "bpe",
+    "llm system design",
+    "vector embeddings",
+    "similarity search",
+    "autonomous ai agents architecture",
+    "retrieval augmented generation",
+    "ai engineering"
   ],
   "hashtags": [
     "#kreggscode",
-    "#systemdesign",
-    "#softwareengineering",
-    "#artificialintelligence",
-    "#coding"
+    "#tokenization",
+    "#embeddings",
+    "#vectorembeddings",
+    "#llm"
   ]
 }
