@@ -1,27 +1,27 @@
 {
-  "title": "How AI Reads Text: Tokenization to Agents ⚡",
-  "ig_caption": "How Autonomous AI Agents & Vector Embeddings Work: AI reads text via tokenization → numbers. \nHere’s what’s happening under the hood. 🤖⚡\n\n• Text → tokens (often via BPE / byte-pair encoding)\n• Tokens → integer IDs (the model’s “vocabulary”)\n• IDs → embeddings (vectors capturing meaning)\n• Vectors → similarity search (fast top-k retrieval)\n• Agents → plan/act loops using retrieved context + policies\n\nPractical takeaway: If you’re debugging LLM behavior, inspect token counts + chunk boundaries—most “mystery” failures are actually tokenization/segmentation issues.\n\nWhat’s more critical for performance: better embeddings retrieval or better tokenization/chunking? Drop your take—debate welcomed. 👇\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "Most people ask how “AI reads text,” but in production it’s really about how text becomes a sequence the model can process—and how that sequence flows into embeddings, retrieval, and (sometimes) autonomous agent loops.\n\nUnder the hood:\n- Tokenization: text is segmented into subword tokens (commonly BPE). This reduces the open-vocabulary problem by representing rare words as sequences of known subwords.\n- Token IDs: tokens map to integer IDs (the model’s discrete input space). Any change to tokenization or chunking changes the downstream embeddings and what gets retrieved.\n- Embeddings & similarity search: embeddings convert token-derived representations into vectors for approximate nearest neighbor search. Small differences in chunk size, overlap, and normalization can shift retrieval rankings.\n- LLM system design tie-in: autonomous ai agents architecture typically uses retrieval for context grounding. Agents then plan/act using tool calls, policies, and memory—often conditioned on retrieved text.\n\nTrade-offs you’ll feel in engineering:\n- Token budget vs context quality: longer contexts cost more and can dilute relevance.\n- Chunking strategy: fixed-size vs semantic chunking; overlap improves recall but increases noise.\n- Tokenization quirks: different models/tokenizers produce different token counts for the same text.\n\nProduction lesson: instrument your pipeline—log token counts, chunk boundaries, embedding versions, and retrieval scores. If you can’t reproduce the exact token sequence, debugging becomes guesswork.\n\nLearn the architecture patterns here: https://kreggscode.com\nMobile/app workflows: https://kreggscode.com/apps/",
-  "threads_caption": "Inside modern AI: text → tokens → numbers → embeddings → similarity search. That’s the engine behind autonomous agents. ⚡\nWhich part breaks first in your system—chunking or retrieval?\nhttps://kreggscode.com",
-  "yt_title": "How Autonomous AI Agents & Tokenization Work #Shorts",
-  "yt_description": "How Autonomous AI Agents & Vector Embeddings Work: AI reads text by tokenization (often BPE). In this Short, you’ll see how text becomes tokens, tokens become numbers, and how that flows into embeddings + similarity search—key building blocks for LLM system design and autonomous ai agents architecture.\n\nWhat you’ll learn:\n• What tokenization does (subwords/bytes → tokens)\n• Why tokens become integer IDs\n• How embeddings enable vector similarity search\n• How retrieval supports autonomous agent behavior\n\nOfficial links:\n🔗 https://kreggscode.com\n📱 https://kreggscode.com/apps/\n📷 https://www.instagram.com/kreggscode/\n\n#Shorts #tokenization #embeddings #vectorembeddings #llm #aIarchitecture #autonomousagents #similaritysearch",
+  "title": "How Computer Networks & Routing Work Under the Hood ⚡",
+  "ig_caption": "How computer networks & routing work under the hood ⚡ what happens when you change your IP address or query DNS?\n\n• VIZ 11: Watch an AI learn a tiny network (180 dots) with real training—live\n• No rules. No hints. Just numbers finding patterns\n• Routing mental model: packets move hop-by-hop based on addresses\n• DNS lookup process visualised: name ➜ resolver ➜ record ➜ target IP\n• TCP vs UDP: sockets, reliability, and “who retries what”\n• Replay & sound: safe zones help you compare training runs\n\nPractical takeaway: For interviews, explain the full path: URL → DNS → IP → routing → transport (TCP/UDP) → application.\n\nIf you change your IP (or TTL/DNS records), does the system fail “silently” or does it re-route reliably—what would you monitor?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "What actually happens under the hood when you change an IP address or trigger a DNS lookup? This reel (VIZ 11 — “Watch an AI Learn”) makes the workflow visceral: a tiny network learns patterns from real signals—just like routing/lookup systems behave in production.\n\nArchitecture + trade-offs:\n- DNS lookup pipeline: stub resolver → recursive resolver → cache/authoritative answers → final A/AAAA record → TTL-driven re-resolution.\n  - Trade-off: lower TTL = fresher routing but more lookup traffic; higher TTL = fewer queries but slower propagation.\n- IP change behavior: existing connections vs new lookups.\n  - Trade-off: established flows (especially TCP) keep the session semantics, while new requests may map to a new destination after DNS refresh.\n- Transport layer realities (TCP vs UDP):\n  - TCP: connection setup, ordering, congestion control, retransmission—more overhead but predictable delivery.\n  - UDP: minimal framing, app-level retries/ordering if needed—lower latency but more responsibility on the service.\n- Routing fundamentals: hop-by-hop forwarding uses routing tables and next-hop decisions.\n  - Trade-off: faster convergence can reduce downtime but increase transient inconsistencies.\n\nProduction lessons to steal for engineering interviews:\n- Always trace the “full path”: name resolution → addressing → routing → transport → application.\n- Monitor the right boundaries: DNS latency/err rates, cache hit ratio, connection establishment success, retransmits, timeouts.\n\nExplore the interactive concepts here: https://kreggscode.com and the apps built on top of these systems: https://kreggscode.com/apps/",
+  "threads_caption": "Watch an AI learn the network path: DNS lookup → IP resolution → routing hops → TCP/UDP delivery. What breaks first when IPs/DNS change—caches, transport, or routing tables? 🤔 https://kreggscode.com",
+  "yt_title": "How Computer Networks & Routing Work Under the Hood ⚡ #Shorts",
+  "yt_description": "How computer networks & routing work under the hood ⚡ plus “watch an AI learn” with VIZ 11 (180 dots) — real training, live.\n\nIn this Short, you’ll see the same core ideas behind production networking:\n• DNS lookup process visualised: name → resolver → record → target IP\n• What happens when you change your IP: new lookups vs existing sessions\n• Routing mental model: packets hop-by-hop using next-hop decisions\n• TCP vs UDP socket programming: reliability vs minimal delivery\n\nTry the interactive architecture guides:\nhttps://kreggscode.com\n\nMobile & AI Apps:\nhttps://kreggscode.com/apps/\n\nFollow on Instagram:\nhttps://www.instagram.com/kreggscode/\n\n#Shorts",
   "yt_tags": [
-    "how ai works under the hood",
-    "tokenization",
-    "byte pair encoding",
-    "bpe",
-    "llm system design",
-    "vector embeddings",
-    "similarity search",
-    "autonomous ai agents architecture",
-    "retrieval augmented generation",
-    "ai engineering"
+    "computer networking fundamentals",
+    "how internet routing works",
+    "dns lookup process visualised",
+    "tcp vs udp",
+    "socket programming",
+    "networking explained",
+    "ip address changes",
+    "dns ttl explained",
+    "live ai learning",
+    "shorts"
   ],
   "hashtags": [
     "#kreggscode",
-    "#tokenization",
-    "#embeddings",
-    "#vectorembeddings",
-    "#llm"
+    "#computernetworking",
+    "#dns",
+    "#routing",
+    "#tcpprotocol"
   ]
 }
