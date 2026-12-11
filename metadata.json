@@ -1,27 +1,27 @@
 {
-  "title": "How Computer Networks & Routing Work Under the Hood ⚡",
-  "ig_caption": "How computer networks & routing work under the hood ⚡ what happens when you change your IP address or query DNS?\n\n• VIZ 11: Watch an AI learn a tiny network (180 dots) with real training—live\n• No rules. No hints. Just numbers finding patterns\n• Routing mental model: packets move hop-by-hop based on addresses\n• DNS lookup process visualised: name ➜ resolver ➜ record ➜ target IP\n• TCP vs UDP: sockets, reliability, and “who retries what”\n• Replay & sound: safe zones help you compare training runs\n\nPractical takeaway: For interviews, explain the full path: URL → DNS → IP → routing → transport (TCP/UDP) → application.\n\nIf you change your IP (or TTL/DNS records), does the system fail “silently” or does it re-route reliably—what would you monitor?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "What actually happens under the hood when you change an IP address or trigger a DNS lookup? This reel (VIZ 11 — “Watch an AI Learn”) makes the workflow visceral: a tiny network learns patterns from real signals—just like routing/lookup systems behave in production.\n\nArchitecture + trade-offs:\n- DNS lookup pipeline: stub resolver → recursive resolver → cache/authoritative answers → final A/AAAA record → TTL-driven re-resolution.\n  - Trade-off: lower TTL = fresher routing but more lookup traffic; higher TTL = fewer queries but slower propagation.\n- IP change behavior: existing connections vs new lookups.\n  - Trade-off: established flows (especially TCP) keep the session semantics, while new requests may map to a new destination after DNS refresh.\n- Transport layer realities (TCP vs UDP):\n  - TCP: connection setup, ordering, congestion control, retransmission—more overhead but predictable delivery.\n  - UDP: minimal framing, app-level retries/ordering if needed—lower latency but more responsibility on the service.\n- Routing fundamentals: hop-by-hop forwarding uses routing tables and next-hop decisions.\n  - Trade-off: faster convergence can reduce downtime but increase transient inconsistencies.\n\nProduction lessons to steal for engineering interviews:\n- Always trace the “full path”: name resolution → addressing → routing → transport → application.\n- Monitor the right boundaries: DNS latency/err rates, cache hit ratio, connection establishment success, retransmits, timeouts.\n\nExplore the interactive concepts here: https://kreggscode.com and the apps built on top of these systems: https://kreggscode.com/apps/",
-  "threads_caption": "Watch an AI learn the network path: DNS lookup → IP resolution → routing hops → TCP/UDP delivery. What breaks first when IPs/DNS change—caches, transport, or routing tables? 🤔 https://kreggscode.com",
-  "yt_title": "How Computer Networks & Routing Work Under the Hood ⚡ #Shorts",
-  "yt_description": "How computer networks & routing work under the hood ⚡ plus “watch an AI learn” with VIZ 11 (180 dots) — real training, live.\n\nIn this Short, you’ll see the same core ideas behind production networking:\n• DNS lookup process visualised: name → resolver → record → target IP\n• What happens when you change your IP: new lookups vs existing sessions\n• Routing mental model: packets hop-by-hop using next-hop decisions\n• TCP vs UDP socket programming: reliability vs minimal delivery\n\nTry the interactive architecture guides:\nhttps://kreggscode.com\n\nMobile & AI Apps:\nhttps://kreggscode.com/apps/\n\nFollow on Instagram:\nhttps://www.instagram.com/kreggscode/\n\n#Shorts",
+  "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
+  "ig_caption": "⚡ Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nUnderstanding — How AI Sees Images: Convolution is a core milestone in modern system design and software engineering.\n\n• VIZ 19 — How AI Sees Images: Convolution\n• @yourhandle · VIZ 19\n• How AI  sees  images\n• convolution, live on real pixels\n• Filters find the edges.  Layers build them into objects.\n• 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nWhich pattern do you rely on in production? Drop your perspective below! 👇\n\n🔗 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/\nFollow @kreggscode | AI & System Architecture Studio",
+  "fb_caption": "Deep Engineering Breakdown: How Autonomous AI Agents & Vector Embeddings Work\n\nWhen scaling modern backend systems, evaluating architectural trade-offs is critical.\n\n- VIZ 19 — How AI Sees Images: Convolution\n- @yourhandle · VIZ 19\n- How AI  sees  images\n- convolution, live on real pixels\n- Filters find the edges.  Layers build them into objects.\n- 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nExplore interactive developer tools & apps at https://kreggscode.com and https://kreggscode.com/apps/",
+  "threads_caption": "— How AI Sees Images: Convolution visualized in 20s. Discover how high-scale systems operate under the hood.\n\nExplore more at https://kreggscode.com | Follow @kreggscode",
+  "yt_title": "How Autonomous AI Agents & Vector Embeddings Work | #Shorts",
+  "yt_description": "Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nVisualizing — How AI Sees Images: Convolution and modern distributed architecture.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Official Platform & Guides: https://kreggscode.com\n📱 iOS & AI Mobile Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\nFollow @kreggscode for daily software engineering, system design, and AI breakdowns.\n\n#Shorts #kreggscode #systemdesign #coding #technology #artificialintelligence #softwareengineering",
   "yt_tags": [
-    "computer networking fundamentals",
-    "how internet routing works",
-    "dns lookup process visualised",
-    "tcp vs udp",
-    "socket programming",
-    "networking explained",
-    "ip address changes",
-    "dns ttl explained",
-    "live ai learning",
-    "shorts"
+    "autonomous ai agents",
+    "how ai works",
+    "vector databases",
+    "artificial intelligence",
+    "machine learning engineering",
+    "kreggscode",
+    "kreggscode",
+    "system design",
+    "coding",
+    "software engineering"
   ],
   "hashtags": [
     "#kreggscode",
-    "#computernetworking",
-    "#dns",
-    "#routing",
-    "#tcpprotocol"
+    "#systemdesign",
+    "#backend",
+    "#softwareengineering",
+    "#coding"
   ]
 }
