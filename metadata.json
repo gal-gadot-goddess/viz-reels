@@ -1,27 +1,29 @@
 {
   "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
-  "ig_caption": "⚡ Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nUnderstanding — How AI Sees Images: Convolution is a core milestone in modern system design and software engineering.\n\n• VIZ 19 — How AI Sees Images: Convolution\n• @yourhandle · VIZ 19\n• How AI  sees  images\n• convolution, live on real pixels\n• Filters find the edges.  Layers build them into objects.\n• 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nWhich pattern do you rely on in production? Drop your perspective below! 👇\n\n🔗 Interactive visualizers & guides: https://kreggscode.com\n📱 iOS & AI Apps on App Store: https://kreggscode.com/apps/\nFollow @kreggscode | AI & System Architecture Studio",
-  "fb_caption": "Deep Engineering Breakdown: How Autonomous AI Agents & Vector Embeddings Work\n\nWhen scaling modern backend systems, evaluating architectural trade-offs is critical.\n\n- VIZ 19 — How AI Sees Images: Convolution\n- @yourhandle · VIZ 19\n- How AI  sees  images\n- convolution, live on real pixels\n- Filters find the edges.  Layers build them into objects.\n- 🔊 Sound  ♪ Music  ↻ Replay  Safe zones\n\nExplore interactive developer tools & apps at https://kreggscode.com and https://kreggscode.com/apps/",
-  "threads_caption": "— How AI Sees Images: Convolution visualized in 20s. Discover how high-scale systems operate under the hood.\n\nExplore more at https://kreggscode.com | Follow @kreggscode",
-  "yt_title": "How Autonomous AI Agents & Vector Embeddings Work | #Shorts",
-  "yt_description": "Inside Modern Artificial Intelligence: From Vector Embeddings to Autonomous Agents ⚡\n\nVisualizing — How AI Sees Images: Convolution and modern distributed architecture.\n\n🔗 KreggsCode Ecosystem & Verified Resources:\n🌐 Official Platform & Guides: https://kreggscode.com\n📱 iOS & AI Mobile Apps: https://kreggscode.com/apps/\n📸 Instagram: https://www.instagram.com/kreggscode/\n🐦 X (Twitter): https://x.com/kreggscode\n\nFollow @kreggscode for daily software engineering, system design, and AI breakdowns.\n\n#Shorts #kreggscode #systemdesign #coding #technology #artificialintelligence #softwareengineering",
+  "ig_caption": "How Autonomous AI Agents & Vector Embeddings Work: Array vs Hash Table ⚡\nInside modern AI systems, “find one name fast” starts with data lookup.\n\n• Array: check them all → 0 checks? Nope. Worst-case O(n)\n• Hash table: map key → bucket/slot → 0 checks in practice → O(1)\n• Why it matters: similarity search, caches, and agent state retrieval\n• Under the hood: deterministic lookup vs linear scan bottlenecks\n\nPractical takeaway: If your “lookup” loop grows with input size, redesign the data structure before you optimize models.\n\nIf an agent needs to retrieve the right memory/state fast: would you start with an array (simplicity) or a hash table (speed)—and why?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "When you build autonomous AI agents and vector embedding pipelines, you often discover the “hard” bottleneck is not the model—it’s the data structure.\n\nArray vs Hash Table (trade-offs in production)\n\n1) Array / List\n- Lookup strategy: linear scan\n- Complexity: O(n) checks as the candidate pool grows\n- Typical failure mode: latency spikes when you scale from hundreds to thousands of items\n- Best fit: small datasets, ordered traversal, or one-time batch processing\n\n2) Hash Table / Dictionary\n- Lookup strategy: hash key → direct slot/bucket\n- Complexity: average-case O(1) retrieval\n- Typical failure mode: collision handling, poor key design, or memory overhead\n- Best fit: fast key-based retrieval for caches, indexes, and agent state\n\nHow this connects to “vector embeddings similarity search” and agents\n- Agents constantly do “retrieve the right thing” operations: memories, tool results, session state, and cached embeddings.\n- Even if you use ANN/vector indexes, the system still needs fast secondary lookups (metadata, IDs, routing decisions). Hash-table-style mappings usually win for those steps.\n- Architecture pattern: store vectors for computation, but use maps for routing, caching, and O(1) identity resolution.\n\nProduction lessons\n- Measure end-to-end latency under scale (not just model inference time).\n- Validate key design: if hashing can’t uniquely route your objects, you’ll pay with collisions and correctness bugs.\n- Keep a “fast path” for hot lookups (hash maps), and reserve arrays for ordered iteration.\n\nInteractive guides:\n- https://kreggscode.com\n- https://kreggscode.com/apps/",
+  "threads_caption": "Inside autonomous agent systems, speed starts before the model: Array scans are O(n); Hash tables route in ~O(1). Which would you pick for agent memory lookup—array or hash? 🔗 https://kreggscode.com",
+  "yt_title": "Autonomous AI Agents: Array vs Hash Table #Shorts",
+  "yt_description": "How Autonomous AI Agents & Vector Embeddings Work: Array vs Hash Table #Shorts\n\nQuick under-the-hood breakdown:\n- Arrays: check them all → O(n) lookups (bad at scale)\n- Hash tables: key → slot/bucket → ~O(1) lookups (instant)\n- Why it matters for agents: fast retrieval of memory/state/tool results + cache metadata\n\nOfficial links:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts\n#ai #llm #embeddings #agents #datastructures",
   "yt_tags": [
-    "autonomous ai agents",
-    "how ai works",
-    "vector databases",
-    "artificial intelligence",
-    "machine learning engineering",
-    "kreggscode",
-    "kreggscode",
-    "system design",
-    "coding",
-    "software engineering"
+    "autonomous ai agents architecture",
+    "vector embeddings similarity search",
+    "how artificial intelligence works under the hood",
+    "llm system design",
+    "data structures",
+    "array vs hash table",
+    "hash table",
+    "big o notation",
+    "performance optimization",
+    "cache design",
+    "memory lookup",
+    "vector database"
   ],
   "hashtags": [
     "#kreggscode",
-    "#systemdesign",
-    "#backend",
-    "#softwareengineering",
-    "#coding"
+    "#autonomousaiagents",
+    "#vectorembeddings",
+    "#datastructures",
+    "#llmsystemdesign"
   ]
 }

@@ -1376,5 +1376,32 @@
         "reason": "No credentials configured"
       }
     }
+  },
+  {
+    "file": "07-array-vs-hash-table.html",
+    "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
+    "video": "07-array-vs-hash-table.mp4",
+    "music": null,
+    "timestamp": "2026-12-12T02:22:11Z",
+    "publish": {
+      "instagram": {
+        "status": "failed",
+        "platform": "instagram",
+        "error": "Container creation failed with URL: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AjrYqzy1G4fnnKPu6E5lA6D\"}}"
+      },
+      "facebook": {
+        "status": "failed",
+        "page": "kreggscode",
+        "error": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+      },
+      "threads": {
+        "status": "skipped",
+        "reason": "Failed to create container with all API versions"
+      },
+      "youtube": {
+        "status": "skipped",
+        "reason": "No credentials configured"
+      }
+    }
   }
 ]
