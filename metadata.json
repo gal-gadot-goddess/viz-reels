@@ -1,29 +1,27 @@
 {
-  "title": "How Autonomous AI Agents & Vector Embeddings Work ⚡",
-  "ig_caption": "How Autonomous AI Agents & Vector Embeddings Work: Array vs Hash Table ⚡\nInside modern AI systems, “find one name fast” starts with data lookup.\n\n• Array: check them all → 0 checks? Nope. Worst-case O(n)\n• Hash table: map key → bucket/slot → 0 checks in practice → O(1)\n• Why it matters: similarity search, caches, and agent state retrieval\n• Under the hood: deterministic lookup vs linear scan bottlenecks\n\nPractical takeaway: If your “lookup” loop grows with input size, redesign the data structure before you optimize models.\n\nIf an agent needs to retrieve the right memory/state fast: would you start with an array (simplicity) or a hash table (speed)—and why?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "When you build autonomous AI agents and vector embedding pipelines, you often discover the “hard” bottleneck is not the model—it’s the data structure.\n\nArray vs Hash Table (trade-offs in production)\n\n1) Array / List\n- Lookup strategy: linear scan\n- Complexity: O(n) checks as the candidate pool grows\n- Typical failure mode: latency spikes when you scale from hundreds to thousands of items\n- Best fit: small datasets, ordered traversal, or one-time batch processing\n\n2) Hash Table / Dictionary\n- Lookup strategy: hash key → direct slot/bucket\n- Complexity: average-case O(1) retrieval\n- Typical failure mode: collision handling, poor key design, or memory overhead\n- Best fit: fast key-based retrieval for caches, indexes, and agent state\n\nHow this connects to “vector embeddings similarity search” and agents\n- Agents constantly do “retrieve the right thing” operations: memories, tool results, session state, and cached embeddings.\n- Even if you use ANN/vector indexes, the system still needs fast secondary lookups (metadata, IDs, routing decisions). Hash-table-style mappings usually win for those steps.\n- Architecture pattern: store vectors for computation, but use maps for routing, caching, and O(1) identity resolution.\n\nProduction lessons\n- Measure end-to-end latency under scale (not just model inference time).\n- Validate key design: if hashing can’t uniquely route your objects, you’ll pay with collisions and correctness bugs.\n- Keep a “fast path” for hot lookups (hash maps), and reserve arrays for ordered iteration.\n\nInteractive guides:\n- https://kreggscode.com\n- https://kreggscode.com/apps/",
-  "threads_caption": "Inside autonomous agent systems, speed starts before the model: Array scans are O(n); Hash tables route in ~O(1). Which would you pick for agent memory lookup—array or hash? 🔗 https://kreggscode.com",
-  "yt_title": "Autonomous AI Agents: Array vs Hash Table #Shorts",
-  "yt_description": "How Autonomous AI Agents & Vector Embeddings Work: Array vs Hash Table #Shorts\n\nQuick under-the-hood breakdown:\n- Arrays: check them all → O(n) lookups (bad at scale)\n- Hash tables: key → slot/bucket → ~O(1) lookups (instant)\n- Why it matters for agents: fast retrieval of memory/state/tool results + cache metadata\n\nOfficial links:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts\n#ai #llm #embeddings #agents #datastructures",
+  "title": "Redis Caching Patterns: Scaling Backend Architecture ⚡",
+  "ig_caption": "Redis Caching Patterns: Scaling Backend Architecture ⚡—how does cache aside beat no cache?\nSame 14 users • same DB • 14 requests\n\n• No cache: every request hits the database → DB overload ✗\n• Redis cache: hot reads served from in-memory → DB barely touched ✓\n• Fewer round trips = lower latency + more throughput\n• Common interview pattern: cache-aside (read-through + write-through variants)\n\nPractical takeaway: If reads dominate writes, cache the “hot path” first—and set TTLs to avoid stale data.\n\nDebate: When should you *not* add Redis caching—cost, consistency, or complexity reasons?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "Redis Cache vs No Cache isn’t just a performance tweak—it’s an architecture decision that changes your system’s failure modes.\n\nIn a matched scenario (same 14 users, same database, same 14 requests):\n- No cache: every read request bypasses Redis and hits the DB → DB overload / contention (✗)\n- Redis cache: repeated reads are served from in-memory → DB barely notices (✓)\n\nTrade-offs to understand in production:\n- Latency: Redis reduces read latency by avoiding DB round-trips.\n- Throughput: Protects the database from burst traffic and thundering herds.\n- Consistency: Caching introduces staleness windows. You’ll need invalidation or carefully designed TTLs.\n- Cache stampede: Mitigate with request coalescing, jittered TTLs, and distributed locks (sparingly).\n- Correctness: Cache-aside is common—application reads Redis first; on miss, fetches from DB and writes to cache.\n\nInterview-ready framing:\n- “Use cache aside for read-heavy workloads; keep TTLs short for fast-changing data; invalidate on writes if you can guarantee ordering.”\n\nIf you want the interactive breakdown of patterns, try:\nhttps://kreggscode.com\n\nMore hands-on tools and apps:\nhttps://kreggscode.com/apps/",
+  "threads_caption": "Redis Cache vs No Cache: same users, same DB—cache keeps the DB barely touched (✓) while no-cache overloads (✗). When would you *skip* Redis due to consistency/cost? 🔥\nhttps://kreggscode.com",
+  "yt_title": "Redis Caching Patterns (No Cache vs Redis) #Shorts",
+  "yt_description": "Redis Caching Patterns: Scaling Backend Architecture ⚡\nSame 14 users + same database → see why Redis makes the DB “barely touched” while no cache can overload it.\n\nWhat’s happening under the hood:\n• No cache: every request hits the database\n• Redis cache: hot reads served from in-memory\n• Cache-aside pattern: read from Redis → on miss, fetch DB → populate Redis\n\nProduction lessons:\n• Use TTLs to manage staleness\n• Prevent cache stampedes (coalescing/jitter/locks)\n• Cache the hot path first\n\nExplore more:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts",
   "yt_tags": [
-    "autonomous ai agents architecture",
-    "vector embeddings similarity search",
-    "how artificial intelligence works under the hood",
-    "llm system design",
-    "data structures",
-    "array vs hash table",
-    "hash table",
-    "big o notation",
-    "performance optimization",
-    "cache design",
-    "memory lookup",
-    "vector database"
+    "redis",
+    "redis caching strategies",
+    "cache aside pattern",
+    "system design interview questions",
+    "backend scaling",
+    "database latency",
+    "in memory cache",
+    "distributed systems",
+    "high throughput",
+    "performance engineering"
   ],
   "hashtags": [
     "#kreggscode",
-    "#autonomousaiagents",
-    "#vectorembeddings",
-    "#datastructures",
-    "#llmsystemdesign"
+    "#systemdesign",
+    "#softwareengineering",
+    "#artificialintelligence",
+    "#coding"
   ]
 }
