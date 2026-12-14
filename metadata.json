@@ -1,27 +1,29 @@
 {
-  "title": "Redis Caching Patterns: Scaling Backend Architecture ⚡",
-  "ig_caption": "Redis Caching Patterns: Scaling Backend Architecture ⚡—how does cache aside beat no cache?\nSame 14 users • same DB • 14 requests\n\n• No cache: every request hits the database → DB overload ✗\n• Redis cache: hot reads served from in-memory → DB barely touched ✓\n• Fewer round trips = lower latency + more throughput\n• Common interview pattern: cache-aside (read-through + write-through variants)\n\nPractical takeaway: If reads dominate writes, cache the “hot path” first—and set TTLs to avoid stale data.\n\nDebate: When should you *not* add Redis caching—cost, consistency, or complexity reasons?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "Redis Cache vs No Cache isn’t just a performance tweak—it’s an architecture decision that changes your system’s failure modes.\n\nIn a matched scenario (same 14 users, same database, same 14 requests):\n- No cache: every read request bypasses Redis and hits the DB → DB overload / contention (✗)\n- Redis cache: repeated reads are served from in-memory → DB barely notices (✓)\n\nTrade-offs to understand in production:\n- Latency: Redis reduces read latency by avoiding DB round-trips.\n- Throughput: Protects the database from burst traffic and thundering herds.\n- Consistency: Caching introduces staleness windows. You’ll need invalidation or carefully designed TTLs.\n- Cache stampede: Mitigate with request coalescing, jittered TTLs, and distributed locks (sparingly).\n- Correctness: Cache-aside is common—application reads Redis first; on miss, fetches from DB and writes to cache.\n\nInterview-ready framing:\n- “Use cache aside for read-heavy workloads; keep TTLs short for fast-changing data; invalidate on writes if you can guarantee ordering.”\n\nIf you want the interactive breakdown of patterns, try:\nhttps://kreggscode.com\n\nMore hands-on tools and apps:\nhttps://kreggscode.com/apps/",
-  "threads_caption": "Redis Cache vs No Cache: same users, same DB—cache keeps the DB barely touched (✓) while no-cache overloads (✗). When would you *skip* Redis due to consistency/cost? 🔥\nhttps://kreggscode.com",
-  "yt_title": "Redis Caching Patterns (No Cache vs Redis) #Shorts",
-  "yt_description": "Redis Caching Patterns: Scaling Backend Architecture ⚡\nSame 14 users + same database → see why Redis makes the DB “barely touched” while no cache can overload it.\n\nWhat’s happening under the hood:\n• No cache: every request hits the database\n• Redis cache: hot reads served from in-memory\n• Cache-aside pattern: read from Redis → on miss, fetch DB → populate Redis\n\nProduction lessons:\n• Use TTLs to manage staleness\n• Prevent cache stampedes (coalescing/jitter/locks)\n• Cache the hot path first\n\nExplore more:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts",
+  "title": "Kafka vs RabbitMQ: Which Queue Scales in Production? ⚡",
+  "ig_caption": "Kafka vs RabbitMQ: Which Queue Scales in Production? ⚡ High-scale message queues under the hood\nFollow @kreggscode as we replay the flow after ACK vs retention.\n\n• Same ORDER_SERVICE sends identical orders to both systems\n• VIZ 01: Where a message goes *after it's read*\n• Kafka: keeps messages for retention (7 days default) for replays + consumers\n• RabbitMQ: removes from the queue after ACK (so it won’t be there to replay)\n• Why “the same orders go in” but one queue stays “empty”: retention vs acknowledgment semantics\n• Interview pattern: model it as event streaming (Kafka) vs task queue (RabbitMQ)\n\nPractical takeaway: If you need reprocessing, backfills, and consumer catch-up, design around Kafka-style retention; if you need fast, single-processing work queues, RabbitMQ-style ACK is the fit.\n\nWhich would you pick for a production ORDER pipeline: Kafka for replayable events or RabbitMQ for strict one-time tasks?\n\n🔗 Deep-dive engineering guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | AI & Systems Studio",
+  "fb_caption": "Kafka vs RabbitMQ: which queue scales in production? ⚡\n\nIn this replay, we run the same ORDER_SERVICE workload into both systems and observe what happens after a message is “read.” The core difference is retention vs acknowledgment semantics:\n\n• Kafka (event streaming): messages are retained for a configurable window (often ~7 days by default in many setups), enabling replay, multiple consumer groups, and backfills.\n• RabbitMQ (message broker / task queues): messages are typically removed after they’re acknowledged (ACK). Once ACK happens, the queue no longer holds that message for later replay.\n\nArchitecture trade-offs to think about:\n1) Reprocessing & multiple consumers\n   - Kafka: consumer groups can re-read historical data within retention.\n   - RabbitMQ: you generally rely on routing, re-queueing, or dead-letter patterns if you need to reprocess.\n2) Throughput & delivery model\n   - Kafka is optimized for high-throughput event streaming and log-like storage.\n   - RabbitMQ is optimized for flexible routing and reliable work distribution.\n3) System design interview framing\n   - “Where does the message go after it’s read?”\n     • Kafka: stays in the log (until retention expires).\n     • RabbitMQ: leaves the queue after ACK.\n\nProduction lesson: decide based on product needs—replay/backfill vs one-time task processing—and then choose retention, consumer groups, and retry/DLQ strategy accordingly.\n\nFor more system design walkthroughs, visit: https://kreggscode.com\nApps & deployable examples: https://kreggscode.com/apps/",
+  "threads_caption": "Kafka vs RabbitMQ: Which queue scales in production? ⚡ Kafka retains (replay/backfill); RabbitMQ typically deletes after ACK. Same orders in—different after-read behavior. What would you choose for ORDER pipelines: replayable events or one-time tasks? https://kreggscode.com",
+  "yt_title": "Kafka vs RabbitMQ: Which Scales? #Shorts ⚡",
+  "yt_description": "Kafka vs RabbitMQ: Which Queue Scales in Production? ⚡\nIn this Short, we replay the exact same ORDER_SERVICE stream into both systems and show where a message goes after it’s read:\n\n• Kafka keeps messages for retention (often ~7 days default) → supports replay & consumer catch-up\n• RabbitMQ typically deletes after ACK → great for one-time task queues\n• The “same orders go in” but one looks empty: retention vs ACK deletion\n\nKey takeaway: Choose Kafka for event streaming + reprocessing needs; choose RabbitMQ for routed work queues with strict ACK-driven processing.\n\nLinks:\n• https://kreggscode.com\n• https://kreggscode.com/apps/\n• https://www.instagram.com/kreggscode/\n\n#Shorts #kafka #rabbitmq #systemdesign",
   "yt_tags": [
-    "redis",
-    "redis caching strategies",
-    "cache aside pattern",
-    "system design interview questions",
-    "backend scaling",
-    "database latency",
-    "in memory cache",
+    "kafka vs rabbitmq",
+    "kafka",
+    "rabbitmq",
+    "message queue",
+    "event streaming",
+    "backend architecture",
+    "system design interview",
     "distributed systems",
-    "high throughput",
-    "performance engineering"
+    "microservices",
+    "software engineering",
+    "shorts",
+    "kreggscode"
   ],
   "hashtags": [
     "#kreggscode",
+    "#kafka",
+    "#rabbitmq",
     "#systemdesign",
-    "#softwareengineering",
-    "#artificialintelligence",
-    "#coding"
+    "#distributedsystems"
   ]
 }
