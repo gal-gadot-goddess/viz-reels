@@ -1,29 +1,27 @@
 {
-  "title": "Kafka vs RabbitMQ: Which Queue Scales in Production? ⚡",
-  "ig_caption": "Kafka vs RabbitMQ: Which Queue Scales in Production? ⚡ High-scale message queues under the hood\nFollow @kreggscode as we replay the flow after ACK vs retention.\n\n• Same ORDER_SERVICE sends identical orders to both systems\n• VIZ 01: Where a message goes *after it's read*\n• Kafka: keeps messages for retention (7 days default) for replays + consumers\n• RabbitMQ: removes from the queue after ACK (so it won’t be there to replay)\n• Why “the same orders go in” but one queue stays “empty”: retention vs acknowledgment semantics\n• Interview pattern: model it as event streaming (Kafka) vs task queue (RabbitMQ)\n\nPractical takeaway: If you need reprocessing, backfills, and consumer catch-up, design around Kafka-style retention; if you need fast, single-processing work queues, RabbitMQ-style ACK is the fit.\n\nWhich would you pick for a production ORDER pipeline: Kafka for replayable events or RabbitMQ for strict one-time tasks?\n\n🔗 Deep-dive engineering guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | AI & Systems Studio",
-  "fb_caption": "Kafka vs RabbitMQ: which queue scales in production? ⚡\n\nIn this replay, we run the same ORDER_SERVICE workload into both systems and observe what happens after a message is “read.” The core difference is retention vs acknowledgment semantics:\n\n• Kafka (event streaming): messages are retained for a configurable window (often ~7 days by default in many setups), enabling replay, multiple consumer groups, and backfills.\n• RabbitMQ (message broker / task queues): messages are typically removed after they’re acknowledged (ACK). Once ACK happens, the queue no longer holds that message for later replay.\n\nArchitecture trade-offs to think about:\n1) Reprocessing & multiple consumers\n   - Kafka: consumer groups can re-read historical data within retention.\n   - RabbitMQ: you generally rely on routing, re-queueing, or dead-letter patterns if you need to reprocess.\n2) Throughput & delivery model\n   - Kafka is optimized for high-throughput event streaming and log-like storage.\n   - RabbitMQ is optimized for flexible routing and reliable work distribution.\n3) System design interview framing\n   - “Where does the message go after it’s read?”\n     • Kafka: stays in the log (until retention expires).\n     • RabbitMQ: leaves the queue after ACK.\n\nProduction lesson: decide based on product needs—replay/backfill vs one-time task processing—and then choose retention, consumer groups, and retry/DLQ strategy accordingly.\n\nFor more system design walkthroughs, visit: https://kreggscode.com\nApps & deployable examples: https://kreggscode.com/apps/",
-  "threads_caption": "Kafka vs RabbitMQ: Which queue scales in production? ⚡ Kafka retains (replay/backfill); RabbitMQ typically deletes after ACK. Same orders in—different after-read behavior. What would you choose for ORDER pipelines: replayable events or one-time tasks? https://kreggscode.com",
-  "yt_title": "Kafka vs RabbitMQ: Which Scales? #Shorts ⚡",
-  "yt_description": "Kafka vs RabbitMQ: Which Queue Scales in Production? ⚡\nIn this Short, we replay the exact same ORDER_SERVICE stream into both systems and show where a message goes after it’s read:\n\n• Kafka keeps messages for retention (often ~7 days default) → supports replay & consumer catch-up\n• RabbitMQ typically deletes after ACK → great for one-time task queues\n• The “same orders go in” but one looks empty: retention vs ACK deletion\n\nKey takeaway: Choose Kafka for event streaming + reprocessing needs; choose RabbitMQ for routed work queues with strict ACK-driven processing.\n\nLinks:\n• https://kreggscode.com\n• https://kreggscode.com/apps/\n• https://www.instagram.com/kreggscode/\n\n#Shorts #kafka #rabbitmq #systemdesign",
+  "title": "Microservices vs Monolith Architecture in 2026 ⚡",
+  "ig_caption": "Microservices vs Monolith Architecture in 2026: REST vs GraphQL ⚡\nWhy do companies switch APIs?\n\nVIZ 03: one screen needs a user, posts, and likes 👇\n- REST: GET /user → GET /posts → GET /likes\n- 3+ network trips = “ask many times”\n- Often: overfetch/underfetch + extra round-trips\n\nGraphQL: GET /graphql\n- One query asks for the exact shape you need\n- “ask once” → fewer requests + less wasted data\n\nUnder the hood trade-offs:\n- REST: simpler caching (HTTP), more endpoints\n- GraphQL: single endpoint, flexible queries\n- GraphQL can add complexity: schema, resolvers, N+1 prevention\n- For microservices: GraphQL often orchestrates multiple services\n\nPractical takeaway: In interviews, name the failure mode—N+1 queries for GraphQL—and the fix (batching/DataLoader).\n\nSo what’s your take: REST’s caching simplicity, or GraphQL’s single-request precision?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "Microservices vs Monolith Architecture in 2026 ⚡ (REST vs GraphQL)\n\nWhen you’re building a UI that needs one “composite view” (user + posts + likes), the API shape matters.\n\nREST pattern (common):\n- /user\n- /posts\n- /likes\n\nIn practice, that often becomes:\n- multiple HTTP round-trips\n- duplicated orchestration logic (either on the client or via a backend-for-frontend)\n- cache fragmentation across endpoints\n- occasional payload inefficiency (overfetch/underfetch)\n\nGraphQL pattern:\n- a single /graphql endpoint\n- one request can express the full data graph the screen needs\n\nArchitectural implications:\n- GraphQL pushes composition into the query layer (resolvers) rather than the transport shape.\n- In microservices, GraphQL frequently acts like an orchestration layer that aggregates multiple services.\n\nTrade-offs you should be ready to defend in production:\n- Caching:\n  - REST benefits from native HTTP caching semantics.\n  - GraphQL needs careful strategy (query whitelisting, persisted queries, response caching).\n- Performance:\n  - GraphQL solves “request fan-out” (ask once), but can introduce resolver overhead.\n  - Watch the N+1 problem; mitigate with batching (e.g., DataLoader) and query planning.\n- Complexity:\n  - REST stays straightforward: more endpoints, predictable request/response contracts.\n  - GraphQL adds schema evolution concerns, resolver testing, and observability requirements.\n\nRule of thumb for 2026 decisions:\n- If your clients frequently need different slices of data, GraphQL’s flexible query model can reduce waste.\n- If your traffic pattern is stable and HTTP caching is central, REST can be simpler to operate.\n\nWant more architecture breakdowns?\n🔗 https://kreggscode.com\n📱 Apps & implementation: https://kreggscode.com/apps/",
+  "threads_caption": "REST = ask many times. GraphQL = ask once. In microservices, GraphQL often orchestrates multiple services—but you must prevent N+1 with batching. What would you pick for your next API: REST simplicity or GraphQL precision?\nhttps://kreggscode.com",
+  "yt_title": "REST vs GraphQL: Microservices vs Monolith #Shorts",
+  "yt_description": "REST vs GraphQL explained for Microservices vs Monolith Architecture in 2026 ⚡\n\nIn this Short, we build the same UI screen (user + posts + likes) and compare the request patterns:\n- REST: multiple endpoints → multiple requests (more round-trips)\n- GraphQL: one /graphql query → fetch the exact shape once (less waste)\n\nKey ideas under the hood:\n• “Ask many times” vs “ask once”\n• Overfetch/underfetch with REST endpoints\n• Resolver orchestration with GraphQL\n• Watch for N+1 queries (use batching/DataLoader)\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\n📷 Instagram: https://www.instagram.com/kreggscode/\n\n#Shorts",
   "yt_tags": [
-    "kafka vs rabbitmq",
-    "kafka",
-    "rabbitmq",
-    "message queue",
-    "event streaming",
-    "backend architecture",
-    "system design interview",
-    "distributed systems",
-    "microservices",
-    "software engineering",
-    "shorts",
-    "kreggscode"
+    "rest vs graphql",
+    "microservices architecture",
+    "monolith architecture",
+    "graphql vs rest",
+    "grpc vs rest performance",
+    "backend roadmap 2026",
+    "scalable software architecture",
+    "system design",
+    "api design",
+    "distributed systems"
   ],
   "hashtags": [
     "#kreggscode",
-    "#kafka",
-    "#rabbitmq",
     "#systemdesign",
-    "#distributedsystems"
+    "#softwareengineering",
+    "#artificialintelligence",
+    "#coding"
   ]
 }
