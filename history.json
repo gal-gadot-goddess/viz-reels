@@ -1484,5 +1484,32 @@
         "reason": "No credentials configured"
       }
     }
+  },
+  {
+    "file": "06-ai-detectors.html",
+    "title": "AI Detectors: How They “Catch” Writing (and Fail) ⚡",
+    "video": "06-ai-detectors.mp4",
+    "music": null,
+    "timestamp": "2026-12-16T04:15:29Z",
+    "publish": {
+      "instagram": {
+        "status": "failed",
+        "platform": "instagram",
+        "error": "Container creation failed with URL: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AxwZkaPUifcXCKGv_kNBQn-\"}}"
+      },
+      "facebook": {
+        "status": "failed",
+        "page": "kreggscode",
+        "error": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+      },
+      "threads": {
+        "status": "skipped",
+        "reason": "Failed to create container with all API versions"
+      },
+      "youtube": {
+        "status": "skipped",
+        "reason": "No credentials configured"
+      }
+    }
   }
 ]
