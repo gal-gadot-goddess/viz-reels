@@ -1,27 +1,29 @@
 {
-  "title": "AI Detectors: How They “Catch” Writing (and Fail) ⚡",
-  "ig_caption": "How autonomous ai agents & vector embeddings work — then why AI detectors fail to truly identify writers.\n\n• AI detectors don’t “spot AI.” They spot patterns that look like safe, templated prose.\n• Typical pipeline: preprocess → feature extraction → classifier score (often probability-based).\n• What gets flagged: repetition, low variance in syntax, predictable pacing, smoothing of uncertainty.\n• Why false positives happen: strong editors/assistants + certain writing styles mimic “AI-ish” distributions.\n• Core limitation: detectors measure likelihood, not authorship—there’s no verifiable “writer fingerprint.”\n• Safer reality check: evaluate detector confidence + calibration, not just a single % meter.\n\nPractical takeaway: In interviews or schoolwork, focus on controllable signals—original examples, distinct structure, and clear reasoning—not just “avoid detection.”\n\nSo… can a machine really tell who wrote this, or does it only detect *how* the text was optimized?\n\n🔗 Deep-dive engineering guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | AI & Systems Studio",
-  "fb_caption": "AI Detectors: why they “catch” writing that plays it safe (and why that’s not authorship)\n\nFrom an engineering standpoint, most AI detectors are probabilistic classifiers trained to distinguish “human-like variability” from “model-like predictability.” They typically don’t detect a model family; they infer a likelihood that the text distribution resembles training-time artifacts.\n\nKey trade-offs and architecture patterns:\n- Feature-driven vs. end-to-end: Many detectors rely on stylometry + linguistic features (burstiness, perplexity proxies, repetition rates) feeding a classifier. End-to-end approaches still end up learning surface statistics.\n- Probability ≠ identity: A “AI-probability meter” is a confidence score over distributional similarity, not proof of authorship.\n- Calibration matters: Overconfident thresholds create predictable false positives—especially for edited, well-structured writing.\n- Adversarial and domain shift: Different domains (technical writing, ESL, medical summaries) shift feature distributions and break generalization.\n\nProduction lessons (how to think about it):\n- Treat detectors as risk signals, not gates. Use them with policies (appeals, context review) rather than automatic penalties.\n- Measure with ROC + calibration curves per domain; “accuracy” alone hides failure modes.\n- If your goal is moderation, combine detectors with provenance signals and workflow metadata.\n- Remember: detectors don’t find AI; they find writing that *looks optimized*.\n\nFor more system design patterns and LLM architecture walkthroughs, visit https://kreggscode.com and for app-focused implementations see https://kreggscode.com/apps/.",
-  "threads_caption": "Detectors don’t “catch AI”—they catch predictable patterns. Probability scores ≠ authorship.\n\nWhat would you trust more: a detector’s % or provenance + process signals?\nhttps://kreggscode.com",
-  "yt_title": "AI Detectors: How They Work (and Why They Fail) #Shorts",
-  "yt_description": "AI Detectors Explained in 60s: how they “catch” AI writing, why false positives happen, and the real limitation—detectors measure likelihood, not authorship.\n\nUnder the hood (common idea):\n- Feature extraction (stylometry/perplexity-like proxies)\n- Classifier scoring (“AI-probability meter”)\n- Thresholding → flagged/not flagged\n\nWhy they fail:\n- They detect *safe, templated distributions* more than “model fingerprints”\n- Editing, ESL, and domain styles can mimic model-like patterns\n- Probability ≠ identity (no verifiable writer signature)\n\nPractical takeaway:\nIf you’re submitting work or preparing for review, strengthen originality with distinct structure + reasoning + concrete examples—don’t just chase “avoid detection.”\n\nLinks:\n- https://kreggscode.com\n- https://kreggscode.com/apps/\n- https://www.instagram.com/kreggscode/\n\n#Shorts #AITools #LLM #Detectors #MachineLearning #AIWriting #ShortVideo",
+  "title": "System Design & Software Architecture Explained ⚡ DDoS",
+  "ig_caption": "System Design & Software Architecture Explained ⚡ How DDoS stays “CALM · CPU 14%”\nUnder the hood: millions of fake requests get stopped.\n\n• VIZ 08 — DDoS Attack: traffic spikes look like “real users”\n• Edge Layer first: rate limits + WAF rules + geo/IP reputation\n• Shielding: anycast + load balancers absorb bursty connections\n• Request validation: drop malformed/unknown patterns early\n• Challenge flows: tokens/CAPTCHA-style verification to reject bots\n• Backpressure: circuit breakers + queue limits prevent overload\n• Capacity vs. behavior: health checks + autoscaling only for true load\n\nPractical takeaway: In interviews, describe a “multi-layer defense” (edge → app → data) and show how you protect the slowest component.\n\nDebate: Should DDoS protection be mostly “cheaper edge filtering” or “deeper in the app logic”—and why?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "A DDoS isn’t just “high traffic”—it’s a stress test against your *assumptions* about who the traffic belongs to.\n\nHere’s the systems view (and the trade-offs) behind: “how a million fake robots get stopped in one place.”\n\nArchitecture pattern: multi-layer mitigation\n1) Edge filtering (WAF / L7 rules / IP & ASN reputation)\n- Goal: reject as early as possible to reduce upstream load.\n- Trade-off: false positives can block legitimate users; tune with observation.\n\n2) Traffic shaping & rate limiting (token buckets / leaky buckets)\n- Goal: cap request rates per identity/class.\n- Trade-off: attackers can rotate identities; pair with challenge logic.\n\n3) Load balancing & anycast front doors\n- Goal: absorb connection bursts and distribute load.\n- Trade-off: balancing is not magic—if the app is stateful, you still need app/data protections.\n\n4) Challenge-response verification (tokens, lightweight challenges)\n- Goal: separate bots from humans with minimal latency.\n- Trade-off: extra round trips; use it selectively for suspicious patterns.\n\n5) Backpressure + overload protection inside the service\n- Goal: keep the system *responsive* under stress.\n- Techniques: queues with limits, circuit breakers, bulkheads, timeouts.\n- Trade-off: may shed legitimate traffic; prefer graceful degradation over total failure.\n\n6) Data layer containment\n- Goal: prevent DB/cache storms (the common “favorite site crashes on sale day” failure mode).\n- Techniques: caching, request coalescing, rate-limited writes, read replicas.\n- Trade-off: stale reads vs. availability; define SLOs.\n\nProduction lesson for system design interviews:\nAnswer with “what you would do at the edge, at the app, and at the data,” and justify the failure mode you’re preventing (CPU saturation, connection exhaustion, DB overload, threadpool collapse).\n\nWant deeper interactive architecture walkthroughs?\n🔗 https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\n",
+  "threads_caption": "“DDoS protection” isn’t one feature—it’s layered defense + backpressure.\nIf you can keep CPU ~14% while rejecting bots, you win.\nWhat’s your must-have: edge filtering or app-level circuit breakers? \nhttps://kreggscode.com",
+  "yt_title": "System Design & Software Architecture Explained ⚡ DDoS #Shorts",
+  "yt_description": "System Design & Software Architecture Explained ⚡ DDoS Attack (how your site stays CALM)\n\nIn this Shorts breakdown, we map a DDoS defense to real backend components:\n- Edge Layer: WAF + IP/ASN reputation\n- Rate Limits: traffic shaping to cap abuse\n- Load Balancing: absorb bursts (and fail gracefully)\n- Request Validation: drop bad traffic early\n- Challenges: reject bots with minimal overhead\n- Backpressure: queues, timeouts, circuit breakers\n\nReal-world engineering takeaway: In system design interviews, always describe layered mitigation (edge → app → data) and specify the overload failure mode you’re preventing.\n\nLinks:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts #systemdesign #softwareengineering #backend #ddos #architecture",
   "yt_tags": [
-    "ai detectors",
-    "ai writing detection",
-    "llm system design",
-    "autonomous ai agents architecture",
-    "vector embeddings similarity search",
-    "how artificial intelligence works",
-    "machine learning classifiers",
-    "false positives",
-    "ai writing tips",
-    "shorts"
+    "system design",
+    "software architecture",
+    "software engineering fundamentals",
+    "scalable backend architecture",
+    "coding interview questions",
+    "system design interview",
+    "high performance systems",
+    "load balancing",
+    "rate limiting",
+    "ddos attack",
+    "web security",
+    "backend engineering"
   ],
   "hashtags": [
-    "#kreggscode",
+    "#ddos",
     "#systemdesign",
-    "#softwareengineering",
-    "#artificialintelligence",
-    "#coding"
+    "#softwarearchitecture",
+    "#backendengineering",
+    "#kreggscode"
   ]
 }
