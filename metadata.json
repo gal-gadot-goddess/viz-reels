@@ -1,29 +1,29 @@
 {
-  "title": "System Design & Software Architecture Explained ⚡ DDoS",
-  "ig_caption": "System Design & Software Architecture Explained ⚡ How DDoS stays “CALM · CPU 14%”\nUnder the hood: millions of fake requests get stopped.\n\n• VIZ 08 — DDoS Attack: traffic spikes look like “real users”\n• Edge Layer first: rate limits + WAF rules + geo/IP reputation\n• Shielding: anycast + load balancers absorb bursty connections\n• Request validation: drop malformed/unknown patterns early\n• Challenge flows: tokens/CAPTCHA-style verification to reject bots\n• Backpressure: circuit breakers + queue limits prevent overload\n• Capacity vs. behavior: health checks + autoscaling only for true load\n\nPractical takeaway: In interviews, describe a “multi-layer defense” (edge → app → data) and show how you protect the slowest component.\n\nDebate: Should DDoS protection be mostly “cheaper edge filtering” or “deeper in the app logic”—and why?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "A DDoS isn’t just “high traffic”—it’s a stress test against your *assumptions* about who the traffic belongs to.\n\nHere’s the systems view (and the trade-offs) behind: “how a million fake robots get stopped in one place.”\n\nArchitecture pattern: multi-layer mitigation\n1) Edge filtering (WAF / L7 rules / IP & ASN reputation)\n- Goal: reject as early as possible to reduce upstream load.\n- Trade-off: false positives can block legitimate users; tune with observation.\n\n2) Traffic shaping & rate limiting (token buckets / leaky buckets)\n- Goal: cap request rates per identity/class.\n- Trade-off: attackers can rotate identities; pair with challenge logic.\n\n3) Load balancing & anycast front doors\n- Goal: absorb connection bursts and distribute load.\n- Trade-off: balancing is not magic—if the app is stateful, you still need app/data protections.\n\n4) Challenge-response verification (tokens, lightweight challenges)\n- Goal: separate bots from humans with minimal latency.\n- Trade-off: extra round trips; use it selectively for suspicious patterns.\n\n5) Backpressure + overload protection inside the service\n- Goal: keep the system *responsive* under stress.\n- Techniques: queues with limits, circuit breakers, bulkheads, timeouts.\n- Trade-off: may shed legitimate traffic; prefer graceful degradation over total failure.\n\n6) Data layer containment\n- Goal: prevent DB/cache storms (the common “favorite site crashes on sale day” failure mode).\n- Techniques: caching, request coalescing, rate-limited writes, read replicas.\n- Trade-off: stale reads vs. availability; define SLOs.\n\nProduction lesson for system design interviews:\nAnswer with “what you would do at the edge, at the app, and at the data,” and justify the failure mode you’re preventing (CPU saturation, connection exhaustion, DB overload, threadpool collapse).\n\nWant deeper interactive architecture walkthroughs?\n🔗 https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\n",
-  "threads_caption": "“DDoS protection” isn’t one feature—it’s layered defense + backpressure.\nIf you can keep CPU ~14% while rejecting bots, you win.\nWhat’s your must-have: edge filtering or app-level circuit breakers? \nhttps://kreggscode.com",
-  "yt_title": "System Design & Software Architecture Explained ⚡ DDoS #Shorts",
-  "yt_description": "System Design & Software Architecture Explained ⚡ DDoS Attack (how your site stays CALM)\n\nIn this Shorts breakdown, we map a DDoS defense to real backend components:\n- Edge Layer: WAF + IP/ASN reputation\n- Rate Limits: traffic shaping to cap abuse\n- Load Balancing: absorb bursts (and fail gracefully)\n- Request Validation: drop bad traffic early\n- Challenges: reject bots with minimal overhead\n- Backpressure: queues, timeouts, circuit breakers\n\nReal-world engineering takeaway: In system design interviews, always describe layered mitigation (edge → app → data) and specify the overload failure mode you’re preventing.\n\nLinks:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts #systemdesign #softwareengineering #backend #ddos #architecture",
+  "title": "System Design & Software Architecture Explained ⚡ WebRTC",
+  "ig_caption": "System Design & Software Architecture Explained ⚡—WebRTC under the hood.\nHow a video call reaches the right peer through NAT & routers?\n\n• Your friend “exists” behind TWO locked routers (NAT): direct dialing fails at first\n• Matchmaker coordinates: who should connect to whom (signaling)\n• STUN server: discovers your public-facing network endpoint\n• TURN relay: if direct paths are blocked, it relays media via a server\n• WebRTC handles peer-to-peer media (ICE, DTLS/SRTP) with fallbacks\n• Typical latency target: ~80 ms for an interactive feel\n\nPractical takeaway: In interviews, separate “signaling” (find peers) from “media transport” (send audio/video). Then explain NAT traversal + fallback.\n\nDebate: Should large-scale video systems prefer P2P for cost—or rely more on TURN relays for reliability?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "System Design & Software Architecture Explained ⚡ — WebRTC is a great example of how modern real-time systems balance latency, connectivity, and reliability.\n\nWhat happens under the hood:\n- Signaling / Matchmaking: A “matchmaker” (or session service) helps two clients learn about each other’s connectivity context. This is not media transport—think coordination, not packets.\n- NAT & Router Reality: Your friend may be behind two NATs. Direct socket-to-socket connectivity often fails because the public route differs from what the client uses internally.\n- STUN: A STUN server helps a client discover its public-facing address/port. This enables ICE to try direct paths.\n- TURN: When direct connectivity is blocked (symmetric NATs, strict firewalls), TURN relays media through a server. This increases reliability at the cost of bandwidth and latency.\n- WebRTC transport security & media: WebRTC typically uses ICE for candidate discovery, then DTLS for key agreement and SRTP for encrypted media.\n\nTrade-offs you can call out in an interview:\n- P2P-first (via ICE + STUN) optimizes cost, but reliability depends on network conditions.\n- TURN fallback improves “it just works,” but can become a bandwidth bottleneck—capacity planning and autoscaling matter.\n- Choosing relay thresholds and routing strategies is a core production concern.\n\nWant more system design patterns explained with diagrams?\n🔗 https://kreggscode.com\n\nApps & builders: https://kreggscode.com/apps/",
+  "threads_caption": "WebRTC isn’t “magic”—it’s system design: matchmaker for who to call, STUN for NAT discovery, TURN relay when direct paths fail. P2P for cost, TURN for reliability. What would you optimize first? https://kreggscode.com",
+  "yt_title": "System Design & Software Architecture Explained: WebRTC #Shorts",
+  "yt_description": "System Design & Software Architecture Explained ⚡ — WebRTC under the hood: how a video call finds the right peer and survives NAT + locked routers.\n\nIn this Short you’ll learn:\n• Matchmaker: coordinates who connects to whom (signaling)\n• STUN server: discovers public endpoints for NAT traversal\n• TURN relay: relays media when direct P2P is blocked\n• ICE-style fallback: tries direct, then uses relay\n• Why “it still connects” behind two routers\n\nOfficial links:\n🔗 https://kreggscode.com\n📱 https://kreggscode.com/apps/\n📸 https://www.instagram.com/kreggscode/\n\nFollow for more system design & software engineering fundamentals.\n#Shorts",
   "yt_tags": [
+    "webrtc",
     "system design",
     "software architecture",
-    "software engineering fundamentals",
-    "scalable backend architecture",
+    "software engineering",
     "coding interview questions",
+    "scalable backend architecture",
     "system design interview",
-    "high performance systems",
-    "load balancing",
-    "rate limiting",
-    "ddos attack",
-    "web security",
-    "backend engineering"
+    "nat traversal",
+    "stun server",
+    "turn relay",
+    "p2p networking",
+    "real time communication"
   ],
   "hashtags": [
-    "#ddos",
+    "#kreggscode",
     "#systemdesign",
-    "#softwarearchitecture",
-    "#backendengineering",
-    "#kreggscode"
+    "#softwareengineering",
+    "#artificialintelligence",
+    "#coding"
   ]
 }

@@ -1538,5 +1538,32 @@
         "reason": "No credentials configured"
       }
     }
+  },
+  {
+    "file": "09-webrtc.html",
+    "title": "System Design & Software Architecture Explained ⚡ WebRTC",
+    "video": "09-webrtc.mp4",
+    "music": null,
+    "timestamp": "2026-12-17T15:44:40Z",
+    "publish": {
+      "instagram": {
+        "status": "failed",
+        "platform": "instagram",
+        "error": "Container creation failed with URL: {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":460,\"fbtrace_id\":\"AewGuZ6eCbrEouizuaDs3wy\"}}"
+      },
+      "facebook": {
+        "status": "failed",
+        "page": "kreggscode",
+        "error": "Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons."
+      },
+      "threads": {
+        "status": "skipped",
+        "reason": "Failed to create container with all API versions"
+      },
+      "youtube": {
+        "status": "skipped",
+        "reason": "No credentials configured"
+      }
+    }
   }
 ]
