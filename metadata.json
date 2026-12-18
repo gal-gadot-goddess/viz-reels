@@ -1,29 +1,28 @@
 {
-  "title": "System Design & Software Architecture Explained ⚡ WebRTC",
-  "ig_caption": "System Design & Software Architecture Explained ⚡—WebRTC under the hood.\nHow a video call reaches the right peer through NAT & routers?\n\n• Your friend “exists” behind TWO locked routers (NAT): direct dialing fails at first\n• Matchmaker coordinates: who should connect to whom (signaling)\n• STUN server: discovers your public-facing network endpoint\n• TURN relay: if direct paths are blocked, it relays media via a server\n• WebRTC handles peer-to-peer media (ICE, DTLS/SRTP) with fallbacks\n• Typical latency target: ~80 ms for an interactive feel\n\nPractical takeaway: In interviews, separate “signaling” (find peers) from “media transport” (send audio/video). Then explain NAT traversal + fallback.\n\nDebate: Should large-scale video systems prefer P2P for cost—or rely more on TURN relays for reliability?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
-  "fb_caption": "System Design & Software Architecture Explained ⚡ — WebRTC is a great example of how modern real-time systems balance latency, connectivity, and reliability.\n\nWhat happens under the hood:\n- Signaling / Matchmaking: A “matchmaker” (or session service) helps two clients learn about each other’s connectivity context. This is not media transport—think coordination, not packets.\n- NAT & Router Reality: Your friend may be behind two NATs. Direct socket-to-socket connectivity often fails because the public route differs from what the client uses internally.\n- STUN: A STUN server helps a client discover its public-facing address/port. This enables ICE to try direct paths.\n- TURN: When direct connectivity is blocked (symmetric NATs, strict firewalls), TURN relays media through a server. This increases reliability at the cost of bandwidth and latency.\n- WebRTC transport security & media: WebRTC typically uses ICE for candidate discovery, then DTLS for key agreement and SRTP for encrypted media.\n\nTrade-offs you can call out in an interview:\n- P2P-first (via ICE + STUN) optimizes cost, but reliability depends on network conditions.\n- TURN fallback improves “it just works,” but can become a bandwidth bottleneck—capacity planning and autoscaling matter.\n- Choosing relay thresholds and routing strategies is a core production concern.\n\nWant more system design patterns explained with diagrams?\n🔗 https://kreggscode.com\n\nApps & builders: https://kreggscode.com/apps/",
-  "threads_caption": "WebRTC isn’t “magic”—it’s system design: matchmaker for who to call, STUN for NAT discovery, TURN relay when direct paths fail. P2P for cost, TURN for reliability. What would you optimize first? https://kreggscode.com",
-  "yt_title": "System Design & Software Architecture Explained: WebRTC #Shorts",
-  "yt_description": "System Design & Software Architecture Explained ⚡ — WebRTC under the hood: how a video call finds the right peer and survives NAT + locked routers.\n\nIn this Short you’ll learn:\n• Matchmaker: coordinates who connects to whom (signaling)\n• STUN server: discovers public endpoints for NAT traversal\n• TURN relay: relays media when direct P2P is blocked\n• ICE-style fallback: tries direct, then uses relay\n• Why “it still connects” behind two routers\n\nOfficial links:\n🔗 https://kreggscode.com\n📱 https://kreggscode.com/apps/\n📸 https://www.instagram.com/kreggscode/\n\nFollow for more system design & software engineering fundamentals.\n#Shorts",
+  "title": "How Computer Networks & Routing Work Under the Hood ⚡ (HTTP/3)",
+  "ig_caption": "How Computer Networks & Routing Work Under the Hood ⚡—HTTP/3: what actually happens when your phone “connects” (round trips ≈ 0)\n\n• Your DNS lookup finds an IP (then a path starts forming)\n• Your phone opens a QUIC connection (UDP, but HTTP/3 semantics)\n• No TCP handshake “stalls” the pipeline\n• QUIC streams let video load without waiting for one big response\n• QUIC handles loss + reordering at the transport layer\n• 0–RTT attempts can reuse prior connection state\n\nPractical takeaway: In interviews, explain HTTP/3 as “QUIC + HTTP semantics over UDP,” focusing on reduced latency and per-stream independence.\n\nWhat do you think matters more for user-perceived speed: faster routing (network path) or faster transport (round trips / loss recovery)?\n\n🔗 Interactive architecture guides: https://kreggscode.com\n📱 Mobile & AI Apps: https://kreggscode.com/apps/\nFollow @kreggscode | Autonomous AI & Systems Studio",
+  "fb_caption": "HTTP/3 in one mental model: “Stop waiting.” The browser wants content now; the network adds latency; the transport decides how aggressively it pipelines work.\n\nWhat happens under the hood (production-oriented view):\n• DNS lookup process: resolve hostname → IP, then the client starts building a route/path expectation. Even perfect routing can’t hide handshake overhead.\n• TCP vs UDP trade-off: TCP’s ordered, reliable byte stream requires connection establishment (and head-of-line blocking can amplify the pain when packets drop).\n• QUIC foundation (HTTP/3 transport): runs over UDP, but implements reliability, congestion control, and encryption in user space.\n• Reduced round trips: QUIC can avoid the classic TCP + TLS handshake rhythm; with prior state, 0-RTT can allow early requests.\n• Stream multiplexing: multiple HTTP requests share one connection yet remain isolated logically—loss on one stream doesn’t stall everything.\n\nArchitectural patterns to remember:\n• Prefer per-stream recovery over global ordering when user-perceived latency is critical (video, feeds, dashboards).\n• Treat networking as a layered contract: DNS → connection establishment → transport reliability → application framing.\n• Measure the real user story: TTFB, startup time, and rebuffering events, not just handshake time.\n\nIf you want to explore the “architecture of how requests travel,” start here:\nhttps://kreggscode.com\nMore hands-on tooling and app ideas:\nhttps://kreggscode.com/apps/\n\nQuestion for engineers: When you debug “stuttering,” do you first suspect routing/DNS path selection or transport behaviors (handshakes, congestion control, loss recovery)?\n",
+  "threads_caption": "HTTP/3 = QUIC + HTTP: fewer handshakes, fewer waits, and multiplexed streams so video doesn’t freeze on packet loss. What stutters more for you—DNS/routing or transport round trips? 🔗 https://kreggscode.com",
+  "yt_title": "How Computer Networks & Routing Work Under the Hood #Shorts",
+  "yt_description": "How Computer Networks & Routing Work Under the Hood ⚡—HTTP/3 explained visually in Shorts.\n\nIn this reel you’ll see what actually happens when your phone “connects”:\n• DNS lookup process visualised (hostname → IP)\n• Connection setup: TCP vs QUIC/HTTP/3\n• ROUND TRIPS reduced (why stutters happen when waiting)\n• Streams multiplexing for smoother video loading\n• What the client (your phone) and the server do during handshake + data transfer\n\nLinks:\nhttps://kreggscode.com\nhttps://kreggscode.com/apps/\nhttps://www.instagram.com/kreggscode/\n\n#Shorts #http3 #quic #networking #dns #tcpudp #programming",
   "yt_tags": [
-    "webrtc",
-    "system design",
-    "software architecture",
-    "software engineering",
-    "coding interview questions",
-    "scalable backend architecture",
-    "system design interview",
-    "nat traversal",
-    "stun server",
-    "turn relay",
-    "p2p networking",
-    "real time communication"
+    "http3",
+    "quic",
+    "networking fundamentals",
+    "computer networks",
+    "how internet routing works",
+    "dns lookup process",
+    "tcp vs udp",
+    "socket programming",
+    "transport layer",
+    "web performance",
+    "video streaming latency"
   ],
   "hashtags": [
-    "#kreggscode",
-    "#systemdesign",
-    "#softwareengineering",
-    "#artificialintelligence",
-    "#coding"
+    "#http3",
+    "#quic",
+    "#networkingfundamentals",
+    "#dns",
+    "#kreggscode"
   ]
 }
